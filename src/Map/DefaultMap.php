@@ -621,6 +621,7 @@ class DefaultMap extends AbstractMap
       'a' =>
       array (
         0 => 'application/x-mathematica',
+        1 => 'application/vnd.wolfram.mathematica',
       ),
       'desc' =>
       array (
@@ -1165,6 +1166,17 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'cww',
+      ),
+    ),
+    'application/prs.plucker' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Plucker document',
+      ),
+      'e' =>
+      array (
+        0 => 'pdb',
       ),
     ),
     'application/pskc+xml' =>
@@ -2547,6 +2559,51 @@ class DefaultMap extends AbstractMap
         1 => 'dataless',
       ),
     ),
+    'application/vnd.fiduswriter+zip' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/fidus+zip',
+      ),
+      'desc' =>
+      array (
+        0 => 'Fidus Writer document',
+      ),
+      'e' =>
+      array (
+        0 => 'fidus',
+      ),
+    ),
+    'application/vnd.fiduswriter.book+zip' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/fidusbook+zip',
+      ),
+      'desc' =>
+      array (
+        0 => 'Fidus Writer book',
+      ),
+      'e' =>
+      array (
+        0 => 'fidusbook',
+      ),
+    ),
+    'application/vnd.fiduswriter.template+zip' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/fidustemplate+zip',
+      ),
+      'desc' =>
+      array (
+        0 => 'Fidus Writer document template',
+      ),
+      'e' =>
+      array (
+        0 => 'fidustemplate',
+      ),
+    ),
     'application/vnd.flatpak' =>
     array (
       'a' =>
@@ -2763,6 +2820,7 @@ class DefaultMap extends AbstractMap
       'a' =>
       array (
         0 => 'application/x-gerber',
+        1 => 'application/vnd.rs-274x',
       ),
       'desc' =>
       array (
@@ -3114,6 +3172,21 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'joda',
+      ),
+    ),
+    'application/vnd.jupyter' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-ipynb+json',
+      ),
+      'desc' =>
+      array (
+        0 => 'Jupyter notebook document',
+      ),
+      'e' =>
+      array (
+        0 => 'ipynb',
       ),
     ),
     'application/vnd.kahootz' =>
@@ -7128,17 +7201,6 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'ips',
-      ),
-    ),
-    'application/x-ipynb+json' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Jupyter notebook document',
-      ),
-      'e' =>
-      array (
-        0 => 'ipynb',
       ),
     ),
     'application/x-iso9660-appimage' =>
@@ -11424,6 +11486,23 @@ class DefaultMap extends AbstractMap
         0 => 'ief',
       ),
     ),
+    'image/j2c' =>
+    array (
+      'a' =>
+      array (
+        0 => 'image/x-jp2-codestream',
+      ),
+      'desc' =>
+      array (
+        0 => 'JPEG-2000 codestream',
+      ),
+      'e' =>
+      array (
+        0 => 'j2c',
+        1 => 'j2k',
+        2 => 'jpc',
+      ),
+    ),
     'image/jp2' =>
     array (
       'a' =>
@@ -12222,19 +12301,6 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'jng',
-      ),
-    ),
-    'image/x-jp2-codestream' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'JPEG-2000 codestream',
-      ),
-      'e' =>
-      array (
-        0 => 'j2c',
-        1 => 'j2k',
-        2 => 'jpc',
       ),
     ),
     'image/x-kiss-cel' =>
@@ -13150,6 +13216,22 @@ class DefaultMap extends AbstractMap
         3 => 'icalendar',
       ),
     ),
+    'text/cmml' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/x-cmml',
+      ),
+      'desc' =>
+      array (
+        0 => 'CMML document',
+        1 => 'CMML: Continuous Media Markup Language',
+      ),
+      'e' =>
+      array (
+        0 => 'cmml',
+      ),
+    ),
     'text/css' =>
     array (
       'desc' =>
@@ -13326,6 +13408,21 @@ class DefaultMap extends AbstractMap
         5 => 'log',
         6 => 'in',
         7 => 'asc',
+      ),
+    ),
+    'text/prs.fallenstein.rst' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/x-rst',
+      ),
+      'desc' =>
+      array (
+        0 => 'reStructuredText document',
+      ),
+      'e' =>
+      array (
+        0 => 'rst',
       ),
     ),
     'text/prs.lines.tag' =>
@@ -14847,17 +14944,6 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'spec',
-      ),
-    ),
-    'text/x-rst' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'ReStructuredText document',
-      ),
-      'e' =>
-      array (
-        0 => 'rst',
       ),
     ),
     'text/x-sagemath' =>
@@ -17544,6 +17630,13 @@ class DefaultMap extends AbstractMap
         0 => 'chemical/x-cml',
       ),
     ),
+    'cmml' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/cmml',
+      ),
+    ),
     'cmp' =>
     array (
       't' =>
@@ -19058,6 +19151,27 @@ class DefaultMap extends AbstractMap
         0 => 'image/x-freehand',
       ),
     ),
+    'fidus' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.fiduswriter+zip',
+      ),
+    ),
+    'fidusbook' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.fiduswriter.book+zip',
+      ),
+    ),
+    'fidustemplate' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.fiduswriter.template+zip',
+      ),
+    ),
     'fig' =>
     array (
       't' =>
@@ -20481,7 +20595,7 @@ class DefaultMap extends AbstractMap
     array (
       't' =>
       array (
-        0 => 'application/x-ipynb+json',
+        0 => 'application/vnd.jupyter',
       ),
     ),
     'irm' =>
@@ -20563,14 +20677,14 @@ class DefaultMap extends AbstractMap
     array (
       't' =>
       array (
-        0 => 'image/x-jp2-codestream',
+        0 => 'image/j2c',
       ),
     ),
     'j2k' =>
     array (
       't' =>
       array (
-        0 => 'image/x-jp2-codestream',
+        0 => 'image/j2c',
       ),
     ),
     'jad' =>
@@ -20676,7 +20790,7 @@ class DefaultMap extends AbstractMap
     array (
       't' =>
       array (
-        0 => 'image/x-jp2-codestream',
+        0 => 'image/j2c',
       ),
     ),
     'jpe' =>
@@ -23573,9 +23687,10 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.palm',
-        1 => 'application/x-aportisdoc',
-        2 => 'chemical/x-pdb',
-        3 => 'application/x-ms-pdb',
+        1 => 'application/prs.plucker',
+        2 => 'application/x-aportisdoc',
+        3 => 'chemical/x-pdb',
+        4 => 'application/x-ms-pdb',
       ),
     ),
     'pdc' =>
@@ -24919,7 +25034,7 @@ class DefaultMap extends AbstractMap
     array (
       't' =>
       array (
-        0 => 'text/x-rst',
+        0 => 'text/prs.fallenstein.rst',
       ),
     ),
     'rt' =>
@@ -28980,6 +29095,27 @@ class DefaultMap extends AbstractMap
         0 => 'image/emf',
       ),
     ),
+    'application/fidus+zip' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.fiduswriter+zip',
+      ),
+    ),
+    'application/fidusbook+zip' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.fiduswriter.book+zip',
+      ),
+    ),
+    'application/fidustemplate+zip' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.fiduswriter.template+zip',
+      ),
+    ),
     'application/font-woff' =>
     array (
       't' =>
@@ -29246,6 +29382,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/vnd.rn-realmedia',
       ),
     ),
+    'application/vnd.rs-274x' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.gerber',
+      ),
+    ),
     'application/vnd.sdp' =>
     array (
       't' =>
@@ -29265,6 +29408,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/font-tdpfr',
+      ),
+    ),
+    'application/vnd.wolfram.mathematica' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/mathematica',
       ),
     ),
     'application/vnd.xdgapp' =>
@@ -29559,6 +29709,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/x-hwpx',
+      ),
+    ),
+    'application/x-ipynb+json' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.jupyter',
       ),
     ),
     'application/x-iso9660-image' =>
@@ -30674,6 +30831,13 @@ class DefaultMap extends AbstractMap
         0 => 'image/x-ilbm',
       ),
     ),
+    'image/x-jp2-codestream' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/j2c',
+      ),
+    ),
     'image/x-jpeg2000-image' =>
     array (
       't' =>
@@ -30877,6 +31041,13 @@ class DefaultMap extends AbstractMap
         0 => 'text/x-csrc',
       ),
     ),
+    'text/x-cmml' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/cmml',
+      ),
+    ),
     'text/x-comma-separated-values' =>
     array (
       't' =>
@@ -31001,6 +31172,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'text/x-r',
+      ),
+    ),
+    'text/x-rst' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/prs.fallenstein.rst',
       ),
     ),
     'text/x-ruby' =>
