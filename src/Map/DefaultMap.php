@@ -14944,6 +14944,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'log',
+        1 => 'log.[0-9]*',
       ),
     ),
     'text/x-lrc' =>
@@ -22076,6 +22077,13 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'text/plain',
         1 => 'text/x-log',
+      ),
+    ),
+    'log.[0-9]*' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-log',
       ),
     ),
     'log.sf3' =>
