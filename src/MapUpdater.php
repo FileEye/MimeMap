@@ -131,9 +131,15 @@ class MapUpdater
         $aliases = [];
 
         foreach ($xml as $node) {
+            $type = (string) $node['type'];
+
             $exts = [];
             foreach ($node->glob as $glob) {
                 $pattern = (string) $glob['pattern'];
+                if (strpbrk($pattern, '?[](){}|^$\\')) {
+                    $errors[] = $type . ': invalid pattern "' . $pattern . '", looks like a regular expression';
+                    continue;
+                }
                 if ('*' != $pattern[0] || '.' != $pattern[1]) {
                     continue;
                 }
@@ -142,8 +148,6 @@ class MapUpdater
             if (empty($exts)) {
                 continue;
             }
-
-            $type = (string) $node['type'];
 
             // Add description.
             if (isset($node->comment)) {

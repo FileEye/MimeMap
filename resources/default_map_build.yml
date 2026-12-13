@@ -16,7 +16,7 @@
 # The Apache httpd project contains the most complete list of file extension to
 # mime type mapping on the planet. We use it to update our own list.
 # Alternative URLs:
-# http://svn.apache.org/viewvc/httpd/httpd/trunk/docs/conf/mime.types?view=co 
+# http://svn.apache.org/viewvc/httpd/httpd/trunk/docs/conf/mime.types?view=co
 #  (no longer working, ViewC subversion was disabled Feb 2025, status @ https://status.apache.org/)
 # https://raw.githubusercontent.com/apache/httpd/refs/heads/trunk/docs/conf/mime.types
 #  (GitHub mirror)
@@ -83,9 +83,6 @@
     - applyOverrides
     -
         -
-            - [removeTypeExtensionMapping, [application/x-sharedlib, "so.[0-9]*"]]
-            - [removeTypeExtensionMapping, [application/x-troff-man, "[1-9]"]]
-            - [removeTypeExtensionMapping, [video/x-anim, "anim[1-9j]"]]
             - [addTypeExtensionMapping, [video/x-anim, anim1]]
             - [addTypeExtensionMapping, [video/x-anim, anim2]]
             - [addTypeExtensionMapping, [video/x-anim, anim3]]
@@ -96,6 +93,7 @@
             - [addTypeExtensionMapping, [video/x-anim, anim8]]
             - [addTypeExtensionMapping, [video/x-anim, anim9]]
             - [addTypeExtensionMapping, [video/x-anim, animj]]
+            - [addTypeDescription, [video/x-anim, 'ANIM animation']]
 
 -
     - 'Adding back selected svn.apache.org mappings'
