@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[BackupStaticProperties(true)]
 class MapHandlerTest extends MimeMapTestBase
 {
-    protected readonly MimeMapInterface $map;
+    protected MimeMapInterface $map;
 
     public function setUp(): void
     {
@@ -28,7 +28,6 @@ class MapHandlerTest extends MimeMapTestBase
         MapHandler::setDefaultMapClass(EmptyMap::class);
         $this->assertInstanceOf(EmptyMap::class, MapHandler::map());
         MapHandler::setDefaultMapClass(DefaultMap::class);
-        // @phpstan-ignore method.impossibleType
         $this->assertInstanceOf(DefaultMap::class, MapHandler::map());
     }
 
@@ -215,6 +214,7 @@ class MapHandlerTest extends MimeMapTestBase
     {
         $this->assertSame(['image/psd', 'image/x-psd', 'image/photoshop', 'image/x-photoshop', 'application/photoshop', 'application/x-photoshop',], (new Type('image/vnd.adobe.photoshop'))->getAliases());
         $this->map->addTypeAlias('image/vnd.adobe.photoshop', 'application/x-photoshop');
+        // @phpstan-ignore method.alreadyNarrowedType
         $this->assertSame(['image/psd', 'image/x-psd', 'image/photoshop', 'image/x-photoshop', 'application/photoshop', 'application/x-photoshop',], (new Type('image/vnd.adobe.photoshop'))->getAliases());
     }
 
@@ -290,6 +290,7 @@ class MapHandlerTest extends MimeMapTestBase
         $this->map->addTypeExtensionMapping('bingo/bongo', 'psd');
         $this->assertSame(['image/psd', 'image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
         $this->map->addTypeAlias('bingo/bongo', 'bar/foo');
+        // @phpstan-ignore method.alreadyNarrowedType
         $this->assertSame(['image/psd', 'image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
         $this->map->setExtensionDefaultType('psd', 'bar/foo');
         $this->assertSame(['bar/foo', 'image/psd', 'image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
@@ -305,6 +306,7 @@ class MapHandlerTest extends MimeMapTestBase
         $this->map->addTypeExtensionMapping('bingo/bongo', 'psd');
         $this->assertSame(['image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
         $this->map->addTypeAlias('bingo/bongo', 'bar/foo');
+        // @phpstan-ignore method.alreadyNarrowedType
         $this->assertSame(['image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
         $this->map->setExtensionDefaultType('psd', 'bar/foo');
         $this->assertSame(['bar/foo', 'image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
@@ -322,6 +324,7 @@ class MapHandlerTest extends MimeMapTestBase
         $this->map->addTypeExtensionMapping('bingo/bongo', 'psd');
         $this->assertSame(['image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
         $this->map->addTypeAlias('bingo/bongo', 'bar/foo');
+        // @phpstan-ignore method.alreadyNarrowedType
         $this->assertSame(['image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
         $this->map->setExtensionDefaultType('psd', 'bar/foo');
         $this->assertSame(['bar/foo', 'image/vnd.adobe.photoshop', 'bingo/bongo'], (new Extension('psd'))->getTypes());
