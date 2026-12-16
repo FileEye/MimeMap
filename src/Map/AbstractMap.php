@@ -11,6 +11,8 @@ use FileEye\MimeMap\TypeParser;
  *
  * This class cannot be instantiated; extend from it to implement a map.
  *
+ * @phpstan-import-type MimeMap from MimeMapInterface
+ *
  * @extends BaseMap<MimeMap>
  */
 abstract class AbstractMap extends BaseMap implements MimeMapInterface

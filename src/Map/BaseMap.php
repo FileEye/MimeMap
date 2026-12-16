@@ -9,6 +9,8 @@ use FileEye\MimeMap\MappingException;
  *
  * This class cannot be instantiated.
  *
+ * @phpstan-import-type GenericMap from MapInterface
+ *
  * @template TMap of GenericMap
  * @implements MapInterface<TMap>
  */

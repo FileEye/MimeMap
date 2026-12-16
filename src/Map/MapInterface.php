@@ -5,6 +5,8 @@ namespace FileEye\MimeMap\Map;
 /**
  * Interface for maps.
  *
+ * @phpstan-type GenericMap array<int|string,array<int|string,list<int!string>>>
+ *
  * @template TMap of GenericMap
  */
 interface MapInterface

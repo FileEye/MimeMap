@@ -7,6 +7,12 @@ use FileEye\MimeMap\MappingException;
 /**
  * Interface for MimeMap maps.
  *
+ * @phpstan-type MimeMap array{
+ *   't': array<string, array{'e': list<string>, 'a'?: list<string>, 'desc'?: list<string>}>,
+ *   'e': array<string|int, array{'t': list<string>}>,
+ *   'a': array<string, array{'t': list<string>}>,
+ * }
+ *
  * @extends MapInterface<MimeMap>
  */
 interface MimeMapInterface extends MapInterface
