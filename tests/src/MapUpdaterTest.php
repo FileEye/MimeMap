@@ -146,7 +146,6 @@ class MapUpdaterTest extends MimeMapTestBase
     {
         $this->fileSystem->copy(__DIR__ . '/../fixtures/MiniMap.php.test', __DIR__ . '/../fixtures/MiniMap.php');
         include_once(__DIR__ . '/../fixtures/MiniMap.php');
-        // @phpstan-ignore class.notFound, argument.type
         MapHandler::setDefaultMapClass(MiniMap::class);
         $map_a = MapHandler::map();
         $this->assertStringContainsString('fixtures/MiniMap.php', $map_a->getFileName());
@@ -168,7 +167,6 @@ class MapUpdaterTest extends MimeMapTestBase
     {
         $this->fileSystem->copy(__DIR__ . '/../fixtures/MiniMap.php.test', __DIR__ . '/../fixtures/MiniMap.php');
         include_once(__DIR__ . '/../fixtures/MiniMap.php');
-        // @phpstan-ignore class.notFound, argument.type
         MapHandler::setDefaultMapClass(MiniMap::class);
         $map_a = MapHandler::map();
         $this->assertStringContainsString('fixtures/MiniMap.php', $map_a->getFileName());

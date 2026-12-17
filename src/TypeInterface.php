@@ -271,7 +271,7 @@ interface TypeInterface
      *
      * @api
      */
-    public function getDefaultExtension(): string;
+    public function getDefaultExtension(): int|string;
 
     /**
      * Returns all the file extensions related to the MIME type(s).
@@ -280,7 +280,7 @@ interface TypeInterface
      *
      * @throws MappingException if no mapping found.
      *
-     * @return list<string>
+     * @return list<int|string>
      *
      * @api
      */

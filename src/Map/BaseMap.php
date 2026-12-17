@@ -10,23 +10,22 @@ use FileEye\MimeMap\MappingException;
  * This class cannot be instantiated.
  *
  * @phpstan-import-type GenericMap from MapInterface
- *
- * @template TMap of GenericMap
- * @implements MapInterface<TMap>
+ * @phpstan-import-type MapEntry from MapInterface
+ * @phpstan-import-type MapSubEntry from MapInterface
  */
 abstract class BaseMap implements MapInterface
 {
     /**
      * Singleton instance.
      *
-     * @var MapInterface<TMap>|null
+     * @var MapInterface|null
      */
     protected static $instance;
 
     /**
      * Mapping between file extensions and MIME types.
      *
-     * @var TMap
+     * @var GenericMap
      */
     protected static $map = [];
 
@@ -35,7 +34,7 @@ abstract class BaseMap implements MapInterface
      *
      * Used during the map update process.
      *
-     * @var TMap|null
+     * @var GenericMap|null
      */
     protected static ?array $backupMap;
 
@@ -77,7 +76,6 @@ abstract class BaseMap implements MapInterface
     public function sort(): MapInterface
     {
         foreach (array_keys(static::$map) as $k) {
-            // @phpstan-ignore assign.propertyType
             ksort(static::$map[$k]);
             foreach (static::$map[$k] as &$sub) {
                 ksort($sub);
@@ -118,15 +116,15 @@ abstract class BaseMap implements MapInterface
     /**
      * Gets the content of an entry of the map.
      *
-     * @param string $entry
+     * @param int|string $entry
      *   The main array entry.
-     * @param string $entryKey
+     * @param int|string $entryKey
      *   The main entry value.
      *
-     * @return array<string,array<string>>
+     * @return MapEntry
      *   The values of the entry, or empty array if missing.
      */
-    protected function getMapEntry(string $entry, string $entryKey): array
+    protected function getMapEntry(int|string $entry, int|string $entryKey): array
     {
         return static::$map[$entry][$entryKey] ?? [];
     }
@@ -134,17 +132,17 @@ abstract class BaseMap implements MapInterface
     /**
      * Gets the content of a subentry of the map.
      *
-     * @param string $entry
+     * @param int|string $entry
      *   The main array entry.
-     * @param string $entryKey
+     * @param int|string $entryKey
      *   The main entry value.
-     * @param string $subEntry
+     * @param int|string $subEntry
      *   The sub entry.
      *
-     * @return array<int<0,max>,string>
+     * @return MapSubEntry
      *   The values of the subentry, or empty array if missing.
      */
-    protected function getMapSubEntry(string $entry, string $entryKey, string $subEntry): array
+    protected function getMapSubEntry(int|string $entry, int|string $entryKey, int|string $subEntry): array
     {
         return static::$map[$entry][$entryKey][$subEntry] ?? [];
     }
@@ -154,18 +152,18 @@ abstract class BaseMap implements MapInterface
      *
      * Checks that no duplicate entries are made.
      *
-     * @param string $entry
+     * @param int|string $entry
      *   The main array entry.
-     * @param string $entryKey
+     * @param int|string $entryKey
      *   The main entry value.
-     * @param string $subEntry
+     * @param int|string $subEntry
      *   The sub entry.
-     * @param string $value
+     * @param scalar $value
      *   The value to add.
      *
-     * @return MapInterface<TMap>
+     * @return MapInterface
      */
-    protected function addMapSubEntry(string $entry, string $entryKey, string $subEntry, string $value): MapInterface
+    protected function addMapSubEntry(int|string $entry, int|string $entryKey, int|string $subEntry, bool|float|int|string $value): MapInterface
     {
         if (!isset(static::$map[$entry][$entryKey][$subEntry])) {
             static::$map[$entry][$entryKey][$subEntry] = [$value];
@@ -180,19 +178,19 @@ abstract class BaseMap implements MapInterface
     /**
      * Removes an entry from the map.
      *
-     * @param string $entry
+     * @param int|string $entry
      *   The main array entry.
-     * @param string $entryKey
+     * @param int|string $entryKey
      *   The main entry value.
-     * @param string $subEntry
+     * @param int|string $subEntry
      *   The sub entry.
-     * @param string $value
+     * @param scalar $value
      *   The value to remove.
      *
      * @return bool
      *   true if the entry was removed, false if the entry was not present.
      */
-    protected function removeMapSubEntry(string $entry, string $entryKey, string $subEntry, string $value): bool
+    protected function removeMapSubEntry(int|string $entry, int|string $entryKey, int|string $subEntry, bool|float|int|string $value): bool
     {
         // Return false if no entry.
         if (!isset(static::$map[$entry][$entryKey][$subEntry])) {
@@ -206,12 +204,10 @@ abstract class BaseMap implements MapInterface
         }
 
         // Remove the map sub entry key.
-        // @phpstan-ignore assign.propertyType
         unset(static::$map[$entry][$entryKey][$subEntry][$k]);
 
         // Remove the sub entry if no more values.
         if (empty(static::$map[$entry][$entryKey][$subEntry])) {
-            // @phpstan-ignore assign.propertyType
             unset(static::$map[$entry][$entryKey][$subEntry]);
         } else {
             // Resequence the remaining values.
@@ -224,7 +220,6 @@ abstract class BaseMap implements MapInterface
 
         // Remove the entry if no more values.
         if (empty(static::$map[$entry][$entryKey])) {
-            // @phpstan-ignore assign.propertyType
             unset(static::$map[$entry][$entryKey]);
         }
 
@@ -234,20 +229,20 @@ abstract class BaseMap implements MapInterface
     /**
      * Sets a value as the default for an entry.
      *
-     * @param string $entry
+     * @param int|string $entry
      *   The main array entry.
-     * @param string $entryKey
+     * @param int|string $entryKey
      *   The main entry value.
-     * @param string $subEntry
+     * @param int|string $subEntry
      *   The sub entry.
-     * @param string $value
+     * @param scalar $value
      *   The value to add.
      *
      * @throws MappingException if no mapping found.
      *
-     * @return MapInterface<TMap>
+     * @return MapInterface
      */
-    protected function setValueAsDefault(string $entry, string $entryKey, string $subEntry, string $value): MapInterface
+    protected function setValueAsDefault(int|string $entry, int|string $entryKey, int|string $subEntry, bool|float|int|string $value): MapInterface
     {
         // Throw exception if no entry.
         if (!isset(static::$map[$entry][$entryKey][$subEntry])) {
