@@ -17,10 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php-version: "8.1"
-            php-unit-args: "-c phpunit.xml"
-          - php-version: "8.2"
-            php-unit-args: "-c phpunit.xml"
           - php-version: "8.3"
             php-unit-args: "-c phpunit.xml"
           - php-version: "8.4"
@@ -62,7 +58,7 @@ jobs:
         - name: Mapping test
           id: mapTest
           continue-on-error: true
-          if: ${{ matrix.php-version == 8.1 }}
+          if: ${{ matrix.php-version == 8.3 }}
           run: |
             php ./bin/fileeye-mimemap --version
             php ./bin/fileeye-mimemap update --diff --fail-on-diff --ansi
