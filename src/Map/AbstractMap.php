@@ -11,7 +11,7 @@ use FileEye\MimeMap\TypeParser;
  *
  * This class cannot be instantiated; extend from it to implement a map.
  *
- * @extends BaseMap<MimeMap>
+ * @phpstan-import-type MimeMap from MimeMapInterface
  */
 abstract class AbstractMap extends BaseMap implements MimeMapInterface
 {
@@ -147,18 +147,21 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
 
     public function getTypeDescriptions(string $type): array
     {
+        /** @var array<int<0,max>,string> $descriptions */
         $descriptions = $this->getMapSubEntry('t', $this->normalizeType($type), 'desc') ?: [];
         return array_values($descriptions);
     }
 
     public function getTypeAliases(string $type): array
     {
+        /** @var array<int<0,max>,string> $aliases */
         $aliases = $this->getMapSubEntry('t', $this->normalizeType($type), 'a') ?: [];
         return array_values($aliases);
     }
 
     public function getTypeExtensions(string $type): array
     {
+        /** @var array<int<0,max>,string|int> $extensions */
         $extensions = $this->getMapSubEntry('t', $this->normalizeType($type), 'e') ?: [];
         return array_values($extensions);
     }
@@ -201,6 +204,7 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
 
         // Remove any extension mapped to the alias.
         if ($extensions = $this->getMapSubEntry('a', $alias, 'e')) {
+            /** @var array<int<0,max>,int|string> $extensions */
             foreach ($extensions as $extension) {
                 $this->removeMapSubEntry('a', $alias, 'e', $extension);
                 $this->removeMapSubEntry('e', $extension, 't', $alias);
@@ -213,10 +217,10 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
         return $type_ret && $alias_ret;
     }
 
-    public function removeTypeExtensionMapping(string $type, string $extension): bool
+    public function removeTypeExtensionMapping(string $type, string|int $extension): bool
     {
         $type = $this->normalizeType($type);
-        $extension = strtolower($extension);
+        $extension = is_string($extension) ? strtolower($extension) : $extension;
 
         if ($this->hasAlias($type)) {
             $alias = $type;
@@ -236,13 +240,13 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
      *
      * @param string $type
      *   A MIME type.
-     * @param string $extension
+     * @param int|string $extension
      *   The file extension to be removed.
      */
-    protected function removeAliasedTypesExtensionMapping(string $type, string $extension): void
+    protected function removeAliasedTypesExtensionMapping(string $type, int|string $extension): void
     {
         $type = $this->normalizeType($type);
-        $extension = strtolower($extension);
+        $extension = is_string($extension) ? strtolower($extension) : $extension;
         foreach ($this->getExtensionTypes($extension) as $associated_type) {
             if ($this->hasAlias($associated_type) && $type === $this->getAliasTypes($associated_type)[0]) {
                 $this->removeMapSubEntry('a', $associated_type, 'e', $extension);
@@ -253,13 +257,16 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
 
     public function getAliasTypes(string $alias): array
     {
+        /** @var array<int<0,max>,string> $types */
         $types = $this->getMapSubEntry('a', $this->normalizeType($alias), 't') ?: [];
         return array_values($types);
     }
 
-    public function getExtensionTypes(string $extension): array
+    public function getExtensionTypes(int|string $extension): array
     {
-        $types = $this->getMapSubEntry('e', strtolower($extension), 't') ?: [];
+        $extension = is_string($extension) ? strtolower($extension) : $extension;
+        /** @var array<int<0,max>,string> $types */
+        $types = $this->getMapSubEntry('e', $extension, 't') ?: [];
         return array_values($types);
     }
 
@@ -285,7 +292,7 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
         }
     }
 
-    protected function setValueAsDefault(string $entry, string $entryKey, string $subEntry, string $value): MimeMapInterface
+    protected function setValueAsDefault(int|string $entry, int|string $entryKey, int|string $subEntry, bool|float|int|string $value): MimeMapInterface
     {
         parent::setValueAsDefault($entry, $entryKey, $subEntry, $value);
         return $this;

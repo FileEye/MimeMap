@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[BackupStaticProperties(true)]
 class MapHandlerTest extends MimeMapTestBase
 {
-    protected readonly MimeMapInterface $map;
+    protected MimeMapInterface $map;
 
     public function setUp(): void
     {

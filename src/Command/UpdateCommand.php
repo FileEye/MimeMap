@@ -5,7 +5,7 @@ namespace FileEye\MimeMap\Command;
 use SebastianBergmann\Comparator\ComparisonFailure;
 use SebastianBergmann\Comparator\Factory;
 use SebastianBergmann\Diff\Differ;
-use SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder;
+use SebastianBergmann\Diff\Output\StrictUnifiedDiffOutputBuilder;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputInterface;
@@ -197,8 +197,8 @@ class UpdateCommand extends Command
         } catch (ComparisonFailure $failure) {
             $old_string = var_export($old[$section], true);
             $new_string = var_export($new[$section], true);
-            if (class_exists('\SebastianBergmann\Diff\Output\UnifiedDiffOutputBuilder')) {
-                $differ = new Differ(new UnifiedDiffOutputBuilder("--- Removed\n+++ Added\n"));
+            if (class_exists('\SebastianBergmann\Diff\Output\StrictUnifiedDiffOutputBuilder')) {
+                $differ = new Differ(new StrictUnifiedDiffOutputBuilder(['header' => "--- Removed\n+++ Added\n"]));
                 throw new \RuntimeException($differ->diff($old_string, $new_string));
             } else {
                 throw new \RuntimeException(' ');

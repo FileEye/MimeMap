@@ -5,7 +5,9 @@ namespace FileEye\MimeMap\Map;
 /**
  * Interface for maps.
  *
- * @template TMap of GenericMap
+ * @phpstan-type GenericMap array<int|string,array<int|string,MapEntry>>
+ * @phpstan-type MapEntry array<int|string,MapSubEntry>
+ * @phpstan-type MapSubEntry array<int<0,max>,scalar>
  */
 interface MapInterface
 {
@@ -17,7 +19,7 @@ interface MapInterface
     /**
      * Returns the singleton.
      *
-     * @return MapInterface<TMap>
+     * @return MapInterface
      */
     public static function getInstance(): MapInterface;
 
@@ -29,14 +31,14 @@ interface MapInterface
     /**
      * Gets the map array.
      *
-     * @return TMap
+     * @return GenericMap
      */
     public function getMapArray(): array;
 
     /**
      * Sorts the map.
      *
-     * @return MapInterface<TMap>
+     * @return MapInterface
      */
     public function sort(): MapInterface;
 

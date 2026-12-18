@@ -53,7 +53,7 @@ class Type implements TypeInterface
     /**
      *  MIME type descriptions.
      *
-     * @var list<string>
+     * @var array<int<0, max>, string>
      */
     protected array $descriptions = [];
 
@@ -306,7 +306,7 @@ class Type implements TypeInterface
         return array_keys($aliases);
     }
 
-    public function getDefaultExtension(): string
+    public function getDefaultExtension(): int|string
     {
         $unaliasedType = $this->getUnaliasedType();
         $subject = $unaliasedType->toString(static::SHORT_TEXT);

@@ -6,6 +6,8 @@ namespace FileEye\MimeMap\Map;
  * Class for mapping file extensions to MIME types.
  *
  * This is MimeMap's default map.
+ *
+ * @phpstan-import-type MimeMap from MimeMapInterface
  */
 class DefaultMap extends AbstractMap
 {

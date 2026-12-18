@@ -7,7 +7,11 @@ use FileEye\MimeMap\MappingException;
 /**
  * Interface for MimeMap maps.
  *
- * @extends MapInterface<MimeMap>
+ * @phpstan-type MimeMap array{
+ *   't': array<string, array{'e': array<int<0,max>,int|string>, 'a'?: array<int<0,max>,string>, 'desc'?: array<int<0,max>,string>}>,
+ *   'e': array<string|int, array{'t': array<int<0,max>,string>}>,
+ *   'a': array<string, array{'t': array<int<0,max>,string>}>,
+ * }
  */
 interface MimeMapInterface extends MapInterface
 {
@@ -100,7 +104,7 @@ interface MimeMapInterface extends MapInterface
      *
      * @param string $type The type to be found.
      *
-     * @return list<string> The mapped descriptions.
+     * @return array<int<0,max>,string> The mapped descriptions.
      */
     public function getTypeDescriptions(string $type): array;
 
@@ -109,7 +113,7 @@ interface MimeMapInterface extends MapInterface
      *
      * @param string $type The type to be found.
      *
-     * @return list<string> The mapped aliases.
+     * @return array<int<0,max>,string> The mapped aliases.
      */
     public function getTypeAliases(string $type): array;
 
@@ -118,7 +122,7 @@ interface MimeMapInterface extends MapInterface
      *
      * @param string $type The type to be found.
      *
-     * @return list<string> The mapped file extensions.
+     * @return array<int<0,max>,int|string> The mapped file extensions.
      */
     public function getTypeExtensions(string $type): array;
 
@@ -163,13 +167,13 @@ interface MimeMapInterface extends MapInterface
      *
      * @param string $type
      *   A MIME type.
-     * @param string $extension
+     * @param string|int $extension
      *   The file extension to be removed.
      *
      * @return bool
      *   true if the mapping was removed, false if the mapping was not present.
      */
-    public function removeTypeExtensionMapping(string $type, string $extension): bool;
+    public function removeTypeExtensionMapping(string $type, string|int $extension): bool;
 
     /**
      * Gets the parent types of an alias.
@@ -185,11 +189,11 @@ interface MimeMapInterface extends MapInterface
     /**
      * Gets the content of an entry from the 'extensions' array.
      *
-     * @param string $extension The extension to be found.
+     * @param int|string $extension The extension to be found.
      *
      * @return list<string> The mapped MIME types.
      */
-    public function getExtensionTypes(string $extension): array;
+    public function getExtensionTypes(int|string $extension): array;
 
     /**
      * Changes the default MIME type for a file extension.
