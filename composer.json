@@ -30,7 +30,7 @@
     "bin": ["bin/fileeye-mimemap"],
     "extra": {
         "branch-alias": {
-            "dev-master": "2.x-dev"
+            "dev-master": "3.x-dev"
         }
     }
 }
