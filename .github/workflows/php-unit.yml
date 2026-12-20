@@ -2,11 +2,9 @@ name: PHPUnit Tests
 
 on:
   push:
-    branches: [ master ]
-  schedule:
-    - cron: "0 6 * * 3"
+    branches: [ 2.2 ]
   pull_request:
-    branches: [ master ]
+    branches: [ 2.2 ]
 
 jobs:
   phpunit:
