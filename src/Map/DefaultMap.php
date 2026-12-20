@@ -2528,6 +2528,7 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'raw-disk-image',
         1 => 'img',
+        2 => 'raw',
       ),
     ),
     'application/vnd.efi.iso' =>
@@ -4251,6 +4252,16 @@ class DefaultMap extends AbstractMap
     ),
     'application/vnd.nitf' =>
     array (
+      'a' =>
+      array (
+        0 => 'image/nitf',
+        1 => 'image/ntf',
+      ),
+      'desc' =>
+      array (
+        0 => 'NITF image',
+        1 => 'NITF: National Imagery Transmission Format',
+      ),
       'e' =>
       array (
         0 => 'ntf',
@@ -7412,6 +7423,17 @@ class DefaultMap extends AbstractMap
         0 => 'ica',
       ),
     ),
+    'application/x-inary' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Inary package',
+      ),
+      'e' =>
+      array (
+        0 => 'inary',
+      ),
+    ),
     'application/x-install-instructions' =>
     array (
       'e' =>
@@ -7530,6 +7552,28 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'jpr',
         1 => 'jpx',
+      ),
+    ),
+    'application/x-josm-session+xml' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'JOSM session',
+      ),
+      'e' =>
+      array (
+        0 => 'jos',
+      ),
+    ),
+    'application/x-josm-session+zip' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'JOSM session archive',
+      ),
+      'e' =>
+      array (
+        0 => 'joz',
       ),
     ),
     'application/x-karbon' =>
@@ -7990,6 +8034,17 @@ class DefaultMap extends AbstractMap
         0 => 'chd',
       ),
     ),
+    'application/x-mapinfo-mif' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'MapInfo interchange data',
+      ),
+      'e' =>
+      array (
+        0 => 'mif',
+      ),
+    ),
     'application/x-markaby' =>
     array (
       'desc' =>
@@ -7999,6 +8054,18 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'mab',
+      ),
+    ),
+    'application/x-mbr-diskimage' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'MBR disk image',
+        1 => 'MBR: Master Boot Record',
+      ),
+      'e' =>
+      array (
+        0 => 'raw',
       ),
     ),
     'application/x-mbtiles' =>
@@ -8926,6 +8993,17 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'ris',
+      ),
+    ),
+    'application/x-rfp-inary' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Inary RFP package',
+      ),
+      'e' =>
+      array (
+        0 => 'rfp.inary',
       ),
     ),
     'application/x-rpm' =>
@@ -14314,6 +14392,18 @@ class DefaultMap extends AbstractMap
         0 => 'bib',
       ),
     ),
+    'text/x-bitbake' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'BitBake build metadata',
+      ),
+      'e' =>
+      array (
+        0 => 'bbappend',
+        1 => 'bbclass',
+      ),
+    ),
     'text/x-blueprint' =>
     array (
       'desc' =>
@@ -15508,6 +15598,22 @@ class DefaultMap extends AbstractMap
         0 => 'sed',
       ),
     ),
+    'text/x-server-parsed-html' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/x-server-parsed-html3',
+      ),
+      'desc' =>
+      array (
+        0 => 'HTML document with server-side includes',
+        1 => 'HTML: HyperText Markup Language',
+      ),
+      'e' =>
+      array (
+        0 => 'shtml',
+      ),
+    ),
     'text/x-setext' =>
     array (
       'desc' =>
@@ -16493,11 +16599,25 @@ class DefaultMap extends AbstractMap
   ),
   'e' =>
   array (
+    123 =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.lotus-1-2-3',
+      ),
+    ),
     '32x' =>
     array (
       't' =>
       array (
         0 => 'application/x-genesis-32x-rom',
+      ),
+    ),
+    386 =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-lx-executable',
       ),
     ),
     '3dml' =>
@@ -16576,6 +16696,20 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'model/3mf',
+      ),
+    ),
+    602 =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-t602',
+      ),
+    ),
+    669 =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-669',
       ),
     ),
     '68k' =>
@@ -17403,6 +17537,20 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'application/x-msdownload',
         1 => 'application/x-bat',
+      ),
+    ),
+    'bbappend' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-bitbake',
+      ),
+    ),
+    'bbclass' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-bitbake',
       ),
     ),
     'bcpio' =>
@@ -21179,6 +21327,13 @@ class DefaultMap extends AbstractMap
         0 => 'text/plain',
       ),
     ),
+    'inary' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-inary',
+      ),
+    ),
     'ink' =>
     array (
       't' =>
@@ -21435,6 +21590,20 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.joost.joda-archive',
+      ),
+    ),
+    'jos' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-josm-session+xml',
+      ),
+    ),
+    'joz' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-josm-session+zip',
       ),
     ),
     'jp2' =>
@@ -22704,6 +22873,7 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'application/vnd.mif',
         1 => 'application/x-mif',
+        2 => 'application/x-mapinfo-mif',
       ),
     ),
     'mime' =>
@@ -25558,7 +25728,9 @@ class DefaultMap extends AbstractMap
     array (
       't' =>
       array (
-        0 => 'image/x-panasonic-rw',
+        0 => 'application/vnd.efi.img',
+        1 => 'application/x-mbr-diskimage',
+        2 => 'image/x-panasonic-rw',
       ),
     ),
     'raw-disk-image' =>
@@ -25651,6 +25823,13 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'application/x-dtbresource+xml',
         1 => 'application/vnd.godot.resource.binary',
+      ),
+    ),
+    'rfp.inary' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-rfp-inary',
       ),
     ),
     'rgb' =>
@@ -26436,6 +26615,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.shp',
+      ),
+    ),
+    'shtml' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-server-parsed-html',
       ),
     ),
     'shx' =>
@@ -29914,34 +30100,6 @@ class DefaultMap extends AbstractMap
         0 => 'application/zlib',
       ),
     ),
-    123 =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.lotus-1-2-3',
-      ),
-    ),
-    386 =>
-    array (
-      't' =>
-      array (
-        0 => 'application/x-lx-executable',
-      ),
-    ),
-    602 =>
-    array (
-      't' =>
-      array (
-        0 => 'application/x-t602',
-      ),
-    ),
-    669 =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-669',
-      ),
-    ),
   ),
   'a' =>
   array (
@@ -31702,6 +31860,20 @@ class DefaultMap extends AbstractMap
         0 => 'image/jp2',
       ),
     ),
+    'image/nitf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.nitf',
+      ),
+    ),
+    'image/ntf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.nitf',
+      ),
+    ),
     'image/pdf' =>
     array (
       't' =>
@@ -32204,6 +32376,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/x-ruby',
+      ),
+    ),
+    'text/x-server-parsed-html3' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-server-parsed-html',
       ),
     ),
     'text/x-sh' =>
