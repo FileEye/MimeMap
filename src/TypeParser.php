@@ -75,66 +75,70 @@ class TypeParser
     public static function parseStringPart(string $string, int $offset, string $delimiter): array
     {
         $inquote   = false;
-        $escaped   = false;
         $incomment = 0;
         $newstring = '';
         $comment = '';
+        $length = strlen($string);
+        $offset = max(0, min($offset, $length));
+        $delimiterPattern = strlen($delimiter) === 1 ? preg_quote($delimiter, '~') : null;
+        $delimiterClass = $delimiterPattern === null ? '' : $delimiterPattern;
+        // Tokenize escapes and syntax markers before interpreting parser state.
+        $pattern = '~\\\\[\\s\\S]|[()"]'
+          . ($delimiterClass === '' ? '' : '|' . $delimiterClass)
+          . '|[^\\\\()"'
+          . $delimiterClass
+          . ']+|.~s';
+        $matches = [];
+        if (preg_match_all($pattern, substr($string, $offset), $matches, PREG_OFFSET_CAPTURE) === false) {
+            throw new MalformedTypeException('Unable to tokenize MIME type');
+        }
+        $endOffset = $length;
+        $delimiterMatched = false;
 
-        for ($n = $offset; $n < strlen($string); $n++) {
-            if ($string[$n] === $delimiter && !$escaped && !$inquote && $incomment === 0) {
+        foreach ($matches[0] as [$token, $tokenOffset]) {
+            $tokenOffset += $offset;
+            if ($delimiterPattern !== null && $token === $delimiter && !$inquote && $incomment === 0) {
+                $endOffset = $tokenOffset;
+                $delimiterMatched = true;
                 break;
             }
 
-            if ($escaped) {
-                if ($incomment == 0) {
-                    $newstring .= $string[$n];
-                } else {
-                    $comment .= $string[$n];
-                }
-                $escaped = false;
-                continue;
-            }
-
-            if ($string[$n] == '\\') {
+            if ($token[0] === '\\') {
                 if ($incomment > 0) {
-                    $comment .= $string[$n];
+                    $comment .= $token;
+                } else {
+                    $newstring .= substr($token, 1);
                 }
-                $escaped = true;
                 continue;
             }
 
-            if (!$inquote && $incomment > 0 && $string[$n] == ')') {
+            if (!$inquote && $token === '(') {
+                $incomment++;
+                continue;
+            }
+
+            if (!$inquote && $incomment > 0 && $token === ')') {
                 $incomment--;
-                if ($incomment == 0) {
+                if ($incomment === 0) {
                     $comment .= ' ';
                 }
                 continue;
             }
 
-            if (!$inquote && $string[$n] == '(') {
-                $incomment++;
-                continue;
-            }
-
-            if ($string[$n] == '"') {
+            if ($token === '"') {
                 if ($incomment > 0) {
-                    $comment .= $string[$n];
+                    $comment .= $token;
                 } else {
-                    if ($inquote) {
-                        $inquote = false;
-                    } else {
-                        $inquote = true;
-                    }
+                    $inquote = !$inquote;
                 }
                 continue;
             }
 
-            if ($incomment == 0) {
-                $newstring .= $string[$n];
-                continue;
+            if ($incomment === 0) {
+                $newstring .= $token;
+            } else {
+                $comment .= $token;
             }
-
-            $comment .= $string[$n];
         }
 
         if ($incomment > 0) {
@@ -144,8 +148,8 @@ class TypeParser
         return [
           'string' => trim($newstring),
           'comment' => empty($comment) ? null : trim($comment),
-          'delimiter_matched' => isset($string[$n]) ? ($string[$n] === $delimiter) : false,
-          'end_offset' => $n,
+          'delimiter_matched' => $delimiterMatched,
+          'end_offset' => $endOffset,
         ];
     }
 }
