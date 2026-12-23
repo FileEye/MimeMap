@@ -2,8 +2,9 @@
 
 namespace FileEye\MimeMap;
 
-use FileEye\MimeMap\Map\MimeMapInterface;
 use FileEye\MimeMap\Map\DefaultMap;
+use FileEye\MimeMap\Map\MimeMapInterface;
+use FileEye\MimeMap\Map\MinimalMap;
 
 /**
  * Class for mapping file extensions to MIME types.
@@ -37,7 +38,7 @@ class Extension implements ExtensionInterface
         if (!empty($types)) {
             return $types;
         }
-        if ($this->map instanceof \FileEye\MimeMap\Map\MinimalMap) {
+        if ($this->map instanceof MinimalMap) {
             $types = MapHandler::map(DefaultMap::class)->getExtensionTypes($this->extension);
             if (!empty($types)) {
                 return $types;
