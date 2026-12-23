@@ -18,6 +18,8 @@ extensions.
 - Provides utility functions for working with and determining info about MIME
   types
 - Map file extensions to MIME types and vice-versa
+- Provides a minimal Common Crawl-based MIME map, with automatic fallback to
+  the complete map for uncommon MIME types
 - Automatically update the mapping between MIME types and file extensions from
   the most authoritative sources available, [Apache's documentation](http://svn.apache.org/viewvc/httpd/httpd/trunk/docs/conf/mime.types?view=log)
   and the [freedesktop.org project](http://freedesktop.org).
