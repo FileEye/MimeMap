@@ -372,6 +372,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'gpkg',
+        1 => 'sqlite',
       ),
     ),
     'application/gml+xml' =>
@@ -578,6 +579,17 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'json5',
+        1 => 'sublime-build',
+        2 => 'sublime-color-scheme',
+        3 => 'sublime-commands',
+        4 => 'sublime-completions',
+        5 => 'sublime-file-icons',
+        6 => 'sublime-keymap',
+        7 => 'sublime-macro',
+        8 => 'sublime-menu',
+        9 => 'sublime-mousemap',
+        10 => 'sublime-settings',
+        11 => 'sublime-theme',
       ),
     ),
     'application/jsonml+json' =>
@@ -1673,8 +1685,22 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'cts',
-        1 => 'mts',
-        2 => 'ts',
+        1 => 'config.mts',
+        2 => 'config.ts',
+        3 => 'mts',
+        4 => 'ts',
+      ),
+    ),
+    'application/ubjson' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'UBJSON document',
+        1 => 'UBJSON: Universal Binary JavaScript Object Notation',
+      ),
+      'e' =>
+      array (
+        0 => 'ubj',
       ),
     ),
     'application/vnd.3gpp.pic-bw-large' =>
@@ -3286,6 +3312,21 @@ class DefaultMap extends AbstractMap
         0 => 'rms',
       ),
     ),
+    'application/vnd.jgraph.mxfile' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-drawio',
+      ),
+      'desc' =>
+      array (
+        0 => 'draw.io diagram',
+      ),
+      'e' =>
+      array (
+        0 => 'drawio',
+      ),
+    ),
     'application/vnd.jisp' =>
     array (
       'e' =>
@@ -3651,6 +3692,7 @@ class DefaultMap extends AbstractMap
         4 => 'scr',
         5 => 'ocx',
         6 => 'sys',
+        7 => 'xll',
       ),
     ),
     'application/vnd.mif' =>
@@ -3817,8 +3859,7 @@ class DefaultMap extends AbstractMap
         3 => 'xlc',
         4 => 'xlt',
         5 => 'xlw',
-        6 => 'xll',
-        7 => 'xld',
+        6 => 'xld',
       ),
     ),
     'application/vnd.ms-excel.addin.macroenabled.12' =>
@@ -5096,6 +5137,18 @@ class DefaultMap extends AbstractMap
         0 => 'snap',
       ),
     ),
+    'application/vnd.softpres-ipf-disk-image' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'IPF floppy disk image',
+        1 => 'IPF: Interchangeable Preservation Format',
+      ),
+      'e' =>
+      array (
+        0 => 'ipf',
+      ),
+    ),
     'application/vnd.solent.sdkm+xml' =>
     array (
       'e' =>
@@ -5799,6 +5852,17 @@ class DefaultMap extends AbstractMap
         0 => 'ace',
       ),
     ),
+    'application/x-alcohol-120-cd-image' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Alcohol 120% disc image',
+      ),
+      'e' =>
+      array (
+        0 => 'mdf',
+      ),
+    ),
     'application/x-alpine-package-keeper-package' =>
     array (
       'desc' =>
@@ -6370,6 +6434,18 @@ class DefaultMap extends AbstractMap
         0 => 'pcf',
       ),
     ),
+    'application/x-cmx3600-edl' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'CMX-3600 edit decision list',
+        1 => 'CMX: Columbia broadcasting system, Memorex, and eXperimental',
+      ),
+      'e' =>
+      array (
+        0 => 'edl',
+      ),
+    ),
     'application/x-coff' =>
     array (
       'desc' =>
@@ -6719,6 +6795,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'iso',
+        1 => 'mdf',
       ),
     ),
     'application/x-dtbncx+xml' =>
@@ -6805,6 +6882,18 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'eris',
+      ),
+    ),
+    'application/x-esri-spatially-enabled-db' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Esri spatially-enabled SQLite database',
+      ),
+      'e' =>
+      array (
+        0 => 'sqlite',
+        1 => 'sqlite3',
       ),
     ),
     'application/x-eva' =>
@@ -7752,6 +7841,17 @@ class DefaultMap extends AbstractMap
         1 => 'krz',
       ),
     ),
+    'application/x-kryoflux-stream' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'KryoFlux stream file',
+      ),
+      'e' =>
+      array (
+        0 => 'raw',
+      ),
+    ),
     'application/x-kspread' =>
     array (
       'desc' =>
@@ -8014,6 +8114,17 @@ class DefaultMap extends AbstractMap
         0 => 'm4',
       ),
     ),
+    'application/x-mach-binary' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Darwin program',
+      ),
+      'e' =>
+      array (
+        0 => 'dylib',
+      ),
+    ),
     'application/x-magicpoint' =>
     array (
       'desc' =>
@@ -8083,6 +8194,18 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'mbtiles',
+        1 => 'sqlite',
+      ),
+    ),
+    'application/x-mds' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Alcohol 120% disc image descriptor',
+      ),
+      'e' =>
+      array (
+        0 => 'mds',
       ),
     ),
     'application/x-mie' =>
@@ -8137,6 +8260,18 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'mrpack',
+      ),
+    ),
+    'application/x-mpv-edl' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'mpv edit decision list',
+      ),
+      'e' =>
+      array (
+        0 => 'mpv.edl',
+        1 => 'edl',
       ),
     ),
     'application/x-ms-application' =>
@@ -8863,6 +8998,17 @@ class DefaultMap extends AbstractMap
         1 => 'pyo',
       ),
     ),
+    'application/x-python-pickle' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Python pickle',
+      ),
+      'e' =>
+      array (
+        0 => 'pickle',
+      ),
+    ),
     'application/x-qbrew' =>
     array (
       'desc' =>
@@ -9083,6 +9229,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'iso',
+        1 => 'mdf',
       ),
     ),
     'application/x-sega-cd-rom' =>
@@ -9094,6 +9241,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'iso',
+        1 => 'mdf',
       ),
     ),
     'application/x-sega-pico-rom' =>
@@ -9105,6 +9253,29 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'md',
+      ),
+    ),
+    'application/x-settlers-hok-map' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'The Settlers: Heritage of Kings map',
+      ),
+      'e' =>
+      array (
+        0 => 's5x',
+      ),
+    ),
+    'application/x-settlers-roae-map' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'The Settlers: Rise of an Empire map',
+      ),
+      'e' =>
+      array (
+        0 => 's6map',
+        1 => 's6xmap',
       ),
     ),
     'application/x-sg1000-rom' =>
@@ -9189,6 +9360,28 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'xap',
+      ),
+    ),
+    'application/x-slippi' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Slippi replay',
+      ),
+      'e' =>
+      array (
+        0 => 'slp',
+      ),
+    ),
+    'application/x-slp' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Stampede package',
+      ),
+      'e' =>
+      array (
+        0 => 'slp',
       ),
     ),
     'application/x-sms-rom' =>
@@ -9417,6 +9610,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'sqlite2',
+        1 => 'sqlite',
       ),
     ),
     'application/x-starcalc' =>
@@ -9537,6 +9731,39 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'sitx',
+      ),
+    ),
+    'application/x-sublime-package' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Sublime Text package',
+      ),
+      'e' =>
+      array (
+        0 => 'sublime-package',
+      ),
+    ),
+    'application/x-sublime-project' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Sublime Text project',
+      ),
+      'e' =>
+      array (
+        0 => 'sublime-project',
+      ),
+    ),
+    'application/x-sublime-workspace' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Sublime Text workspace',
+      ),
+      'e' =>
+      array (
+        0 => 'sublime-workspace',
       ),
     ),
     'application/x-subrip' =>
@@ -10337,6 +10564,7 @@ class DefaultMap extends AbstractMap
         2 => 'xbl',
         3 => 'xsd',
         4 => 'rng',
+        5 => 'sublime-snippet',
       ),
     ),
     'application/xml-dtd' =>
@@ -10441,6 +10669,7 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'yaml',
         1 => 'yml',
+        2 => 'sublime-syntax',
       ),
     ),
     'application/yang' =>
@@ -11690,6 +11919,17 @@ class DefaultMap extends AbstractMap
         0 => 'woff2',
       ),
     ),
+    'font/x-fontobene' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'FontoBene stroke font',
+      ),
+      'e' =>
+      array (
+        0 => 'bene',
+      ),
+    ),
     'image/apng' =>
     array (
       'a' =>
@@ -11908,6 +12148,21 @@ class DefaultMap extends AbstractMap
         2 => 'jpc',
       ),
     ),
+    'image/jls' =>
+    array (
+      'a' =>
+      array (
+        0 => 'image/x.jls',
+      ),
+      'desc' =>
+      array (
+        0 => 'JPEG-LS image',
+      ),
+      'e' =>
+      array (
+        0 => 'jls',
+      ),
+    ),
     'image/jp2' =>
     array (
       'a' =>
@@ -11944,6 +12199,28 @@ class DefaultMap extends AbstractMap
         1 => 'jpg',
         2 => 'jpe',
         3 => 'jfif',
+      ),
+    ),
+    'image/jph' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'High-Throughput JPEG 2000 image',
+      ),
+      'e' =>
+      array (
+        0 => 'jph',
+      ),
+    ),
+    'image/jphc' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'High-Throughput JPEG 2000 codestream',
+      ),
+      'e' =>
+      array (
+        0 => 'jhc',
       ),
     ),
     'image/jpm' =>
@@ -11999,6 +12276,51 @@ class DefaultMap extends AbstractMap
         0 => 'jxr',
         1 => 'hdp',
         2 => 'wdp',
+      ),
+    ),
+    'image/jxs' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'JPEG XS image',
+      ),
+      'e' =>
+      array (
+        0 => 'jxs',
+      ),
+    ),
+    'image/jxsc' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'JPEG XS codestream',
+      ),
+      'e' =>
+      array (
+        0 => 'jxsc',
+        1 => 'jxs',
+      ),
+    ),
+    'image/jxsi' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'JPEG XS image encapsulated in HEIF',
+      ),
+      'e' =>
+      array (
+        0 => 'jxsi',
+      ),
+    ),
+    'image/jxss' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'JPEG XS image sequence encapsulated in HEIF',
+      ),
+      'e' =>
+      array (
+        0 => 'jxss',
       ),
     ),
     'image/ktx' =>
@@ -12586,6 +12908,17 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'ff',
+      ),
+    ),
+    'image/x-flipper-fxbm' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Flipper Zero bitmap sprite',
+      ),
+      'e' =>
+      array (
+        0 => 'fxbm',
       ),
     ),
     'image/x-freehand' =>
@@ -13563,6 +13896,29 @@ class DefaultMap extends AbstractMap
         0 => 'gtw',
       ),
     ),
+    'model/vnd.usda' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Universal Scene Description ASCII document',
+      ),
+      'e' =>
+      array (
+        0 => 'usda',
+        1 => 'usd',
+      ),
+    ),
+    'model/vnd.usdz+zip' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Universal Scene Description archive',
+      ),
+      'e' =>
+      array (
+        0 => 'usdz',
+      ),
+    ),
     'model/vnd.vtu' =>
     array (
       'e' =>
@@ -13594,6 +13950,18 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'brep',
+      ),
+    ),
+    'model/x-usdc' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Universal Scene Description Crate document',
+      ),
+      'e' =>
+      array (
+        0 => 'usdc',
+        1 => 'usd',
       ),
     ),
     'model/x.sf3' =>
@@ -13832,6 +14200,28 @@ class DefaultMap extends AbstractMap
         2 => 'markdown',
       ),
     ),
+    'text/mcfunction' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Minecraft function',
+      ),
+      'e' =>
+      array (
+        0 => 'mcfunction',
+      ),
+    ),
+    'text/mcschema' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Minecraft add-on schema',
+      ),
+      'e' =>
+      array (
+        0 => 'mcschema',
+      ),
+    ),
     'text/n3' =>
     array (
       'desc' =>
@@ -13950,6 +14340,18 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'slint',
+      ),
+    ),
+    'text/snbt' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Minecraft SNBT',
+        1 => 'SNBT: Stringified Named Binary Tag',
+      ),
+      'e' =>
+      array (
+        0 => 'snbt',
       ),
     ),
     'text/spdx' =>
@@ -14473,6 +14875,7 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'cmake',
+        1 => 'cmake.in',
       ),
     ),
     'text/x-cobol' =>
@@ -14639,6 +15042,17 @@ class DefaultMap extends AbstractMap
         0 => 'dockerfile',
       ),
     ),
+    'text/x-dockerignore' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Docker build context ignore patterns',
+      ),
+      'e' =>
+      array (
+        0 => 'dockerignore',
+      ),
+    ),
     'text/x-dsl' =>
     array (
       'desc' =>
@@ -14707,6 +15121,17 @@ class DefaultMap extends AbstractMap
       'e' =>
       array (
         0 => 'erl',
+      ),
+    ),
+    'text/x-flipper-subghz' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Flipper Zero Sub-GHz data',
+      ),
+      'e' =>
+      array (
+        0 => 'sub',
       ),
     ),
     'text/x-fortran' =>
@@ -15434,6 +15859,35 @@ class DefaultMap extends AbstractMap
         5 => 'pl6',
         6 => 'pm6',
         7 => 'pod6',
+      ),
+    ),
+    'text/x-protobuf-text' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-protobuf-text',
+      ),
+      'desc' =>
+      array (
+        0 => 'Protocol Buffers Text Format message',
+      ),
+      'e' =>
+      array (
+        0 => 'txtpb',
+        1 => 'textproto',
+        2 => 'pbtxt',
+        3 => 'textpb',
+      ),
+    ),
+    'text/x-pvs-studio-config' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'PVS-Studio diagnostic configuration',
+      ),
+      'e' =>
+      array (
+        0 => 'pvsconfig',
       ),
     ),
     'text/x-python' =>
@@ -17598,6 +18052,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/vnd.realvnc.bed',
       ),
     ),
+    'bene' =>
+    array (
+      't' =>
+      array (
+        0 => 'font/x-fontobene',
+      ),
+    ),
     'bh2' =>
     array (
       't' =>
@@ -18297,6 +18758,13 @@ class DefaultMap extends AbstractMap
         0 => 'text/x-cmake',
       ),
     ),
+    'cmake.in' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-cmake',
+      ),
+    ),
     'cmc' =>
     array (
       't' =>
@@ -18379,6 +18847,20 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'text/plain',
+      ),
+    ),
+    'config.mts' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/typescript',
+      ),
+    ),
+    'config.ts' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/typescript',
       ),
     ),
     'cpi' =>
@@ -19028,6 +19510,13 @@ class DefaultMap extends AbstractMap
         0 => 'text/x-dockerfile',
       ),
     ),
+    'dockerignore' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-dockerignore',
+      ),
+    ),
     'docm' =>
     array (
       't' =>
@@ -19091,6 +19580,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'audio/vnd.dra',
+      ),
+    ),
+    'drawio' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.jgraph.mxfile',
       ),
     ),
     'drawo' =>
@@ -19294,6 +19790,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/x-director',
       ),
     ),
+    'dylib' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-mach-binary',
+      ),
+    ),
     'e' =>
     array (
       't' =>
@@ -19334,6 +19837,14 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/ecmascript',
+      ),
+    ),
+    'edl' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-cmx3600-edl',
+        1 => 'application/x-mpv-edl',
       ),
     ),
     'edm' =>
@@ -20170,6 +20681,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'video/vnd.fvt',
+      ),
+    ),
+    'fxbm' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-flipper-fxbm',
       ),
     ),
     'fxm' =>
@@ -21371,6 +21889,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/vnd.astraea-software.iota',
       ),
     ),
+    'ipf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.softpres-ipf-disk-image',
+      ),
+    ),
     'ipfix' =>
     array (
       't' =>
@@ -21545,6 +22070,13 @@ class DefaultMap extends AbstractMap
         0 => 'image/jpeg',
       ),
     ),
+    'jhc' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jphc',
+      ),
+    ),
     'jisp' =>
     array (
       't' =>
@@ -21564,6 +22096,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'text/julia',
+      ),
+    ),
+    'jls' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jls',
       ),
     ),
     'jlt' =>
@@ -21672,6 +22211,13 @@ class DefaultMap extends AbstractMap
         0 => 'video/jpeg',
       ),
     ),
+    'jph' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jph',
+      ),
+    ),
     'jpm' =>
     array (
       't' =>
@@ -21778,6 +22324,35 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'image/jxr',
+      ),
+    ),
+    'jxs' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jxs',
+        1 => 'image/jxsc',
+      ),
+    ),
+    'jxsc' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jxsc',
+      ),
+    ),
+    'jxsi' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jxsi',
+      ),
+    ),
+    'jxss' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jxss',
       ),
     ),
     'k25' =>
@@ -22682,6 +23257,20 @@ class DefaultMap extends AbstractMap
         0 => 'application/vnd.mcd',
       ),
     ),
+    'mcfunction' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/mcfunction',
+      ),
+    ),
+    'mcschema' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/mcschema',
+      ),
+    ),
     'mcurl' =>
     array (
       't' =>
@@ -22713,6 +23302,16 @@ class DefaultMap extends AbstractMap
         0 => 'image/x-minolta-mdc',
       ),
     ),
+    'mdf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-alcohol-120-cd-image',
+        1 => 'application/x-sega-cd-rom',
+        2 => 'application/x-saturn-rom',
+        3 => 'application/x-dreamcast-rom',
+      ),
+    ),
     'mdi' =>
     array (
       't' =>
@@ -22725,6 +23324,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/x-spectrum-mdr',
+      ),
+    ),
+    'mds' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-mds',
       ),
     ),
     'mdx' =>
@@ -23301,6 +23907,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.ms-project',
+      ),
+    ),
+    'mpv.edl' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-mpv-edl',
       ),
     ),
     'mpy' =>
@@ -24540,6 +25153,13 @@ class DefaultMap extends AbstractMap
         0 => 'image/x-portable-bitmap',
       ),
     ),
+    'pbtxt' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-protobuf-text',
+      ),
+    ),
     'pcap' =>
     array (
       't' =>
@@ -24836,6 +25456,13 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'image/x-pict',
         1 => 'image/vnd.radiance',
+      ),
+    ),
+    'pickle' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-python-pickle',
       ),
     ),
     'pict' =>
@@ -25310,6 +25937,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/vnd.3gpp.pic-bw-var',
       ),
     ),
+    'pvsconfig' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-pvs-studio-config',
+      ),
+    ),
     'pw' =>
     array (
       't' =>
@@ -25733,6 +26367,7 @@ class DefaultMap extends AbstractMap
         0 => 'application/vnd.efi.img',
         1 => 'application/x-mbr-diskimage',
         2 => 'image/x-panasonic-rw',
+        3 => 'application/x-kryoflux-stream',
       ),
     ),
     'raw-disk-image' =>
@@ -26144,6 +26779,27 @@ class DefaultMap extends AbstractMap
       array (
         0 => 'audio/s3m',
         1 => 'audio/x-s3m',
+      ),
+    ),
+    's5x' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-settlers-hok-map',
+      ),
+    ),
+    's6map' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-settlers-roae-map',
+      ),
+    ),
+    's6xmap' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-settlers-roae-map',
       ),
     ),
     'saf' =>
@@ -26803,6 +27459,14 @@ class DefaultMap extends AbstractMap
         0 => 'application/x-sylk',
       ),
     ),
+    'slp' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-slippi',
+        1 => 'application/x-slp',
+      ),
+    ),
     'slt' =>
     array (
       't' =>
@@ -26910,6 +27574,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.snap',
+      ),
+    ),
+    'snbt' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/snbt',
       ),
     ),
     'snd' =>
@@ -27056,6 +27727,10 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.sqlite3',
+        1 => 'application/x-sqlite2',
+        2 => 'application/geopackage+sqlite3',
+        3 => 'application/x-mbtiles',
+        4 => 'application/x-esri-spatially-enabled-db',
       ),
     ),
     'sqlite2' =>
@@ -27070,6 +27745,7 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/vnd.sqlite3',
+        1 => 'application/x-esri-spatially-enabled-db',
       ),
     ),
     'sqsh' =>
@@ -27294,6 +27970,119 @@ class DefaultMap extends AbstractMap
         2 => 'text/x-microdvd',
         3 => 'text/x-mpsub',
         4 => 'text/x-subviewer',
+        5 => 'text/x-flipper-subghz',
+      ),
+    ),
+    'sublime-build' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-color-scheme' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-commands' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-completions' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-file-icons' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-keymap' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-macro' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-menu' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-mousemap' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-package' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-sublime-package',
+      ),
+    ),
+    'sublime-project' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-sublime-project',
+      ),
+    ),
+    'sublime-settings' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-snippet' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/xml',
+      ),
+    ),
+    'sublime-syntax' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/yaml',
+      ),
+    ),
+    'sublime-theme' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/json5',
+      ),
+    ),
+    'sublime-workspace' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-sublime-workspace',
       ),
     ),
     'sun' =>
@@ -27780,6 +28569,20 @@ class DefaultMap extends AbstractMap
         0 => 'text/plain',
       ),
     ),
+    'textpb' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-protobuf-text',
+      ),
+    ),
+    'textproto' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-protobuf-text',
+      ),
+    ),
     'tfi' =>
     array (
       't' =>
@@ -28119,6 +28922,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/x.sf3-text',
       ),
     ),
+    'txtpb' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-protobuf-text',
+      ),
+    ),
     'txz' =>
     array (
       't' =>
@@ -28159,6 +28969,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/x-authorware-bin',
+      ),
+    ),
+    'ubj' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/ubjson',
       ),
     ),
     'udeb' =>
@@ -28286,6 +29103,35 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'text/uri-list',
+      ),
+    ),
+    'usd' =>
+    array (
+      't' =>
+      array (
+        0 => 'model/vnd.usda',
+        1 => 'model/x-usdc',
+      ),
+    ),
+    'usda' =>
+    array (
+      't' =>
+      array (
+        0 => 'model/vnd.usda',
+      ),
+    ),
+    'usdc' =>
+    array (
+      't' =>
+      array (
+        0 => 'model/x-usdc',
+      ),
+    ),
+    'usdz' =>
+    array (
+      't' =>
+      array (
+        0 => 'model/vnd.usdz+zip',
       ),
     ),
     'ustar' =>
@@ -29621,7 +30467,7 @@ class DefaultMap extends AbstractMap
     array (
       't' =>
       array (
-        0 => 'application/vnd.ms-excel',
+        0 => 'application/vnd.microsoft.portable-executable',
       ),
     ),
     'xlm' =>
@@ -30679,6 +31525,13 @@ class DefaultMap extends AbstractMap
         0 => 'application/docbook+xml',
       ),
     ),
+    'application/x-drawio' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.jgraph.mxfile',
+      ),
+    ),
     'application/x-emf' =>
     array (
       't' =>
@@ -31097,6 +31950,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'application/pkcs12',
+      ),
+    ),
+    'application/x-protobuf-text' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-protobuf-text',
       ),
     ),
     'application/x-quicktimeplayer' =>
@@ -32105,6 +32965,13 @@ class DefaultMap extends AbstractMap
       't' =>
       array (
         0 => 'image/vnd.djvu',
+      ),
+    ),
+    'image/x.jls' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jls',
       ),
     ),
     'model/x.stl-ascii' =>
