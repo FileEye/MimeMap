@@ -32,6 +32,22 @@ class MapHandlerTest extends MimeMapTestBase
         $this->assertInstanceOf(DefaultMap::class, MapHandler::map());
     }
 
+    public function testMapWithoutOwnInstanceProperty(): void
+    {
+        $custom = new class extends DefaultMap {
+            protected static $map = [
+                't' => ['foo/bar' => ['e' => ['baz']]],
+                'e' => ['baz' => ['t' => ['foo/bar']]],
+                'a' => [],
+            ];
+        };
+        $this->assertSame(['txt'], array_slice((new Type('text/plain'))->getExtensions(), 0, 1));
+        $this->assertInstanceOf($custom::class, MapHandler::map($custom::class));
+        $this->assertSame(['foo/bar'], (new Extension('baz', $custom::class))->getTypes());
+        $this->assertSame(DefaultMap::class, get_class(MapHandler::map()));
+        $this->assertSame(['text/plain'], (new Extension('txt'))->getTypes());
+    }
+
     public function testMap(): void
     {
         $this->assertStringContainsString('DefaultMap.php', $this->map->getFileName());
