@@ -84,7 +84,7 @@ to it:
   $type = new Type('image/jpeg');
 
   print_r($type->getExtensions());
-  // will print ['jpeg', 'jpg', 'jpe']
+  // will print ['jpeg', 'jpg', 'jpe', 'jfif']
 
   print_r($type->getDefaultExtension());
   // will print 'jpeg'
@@ -127,7 +127,7 @@ associated to it:
   // will print 'text/plain; charset="utf-8"; lang="it"'
 
   echo $type->toString(Type::FULL_TEXT_WITH_COMMENTS);
-  // will print 'text/plain (Unstructured text); charset="utf-8" (UTF8, not ASCII), lang="it" (Italian)'
+  // will print 'text/plain (Unstructured text); charset="utf-8" (UTF8, not ASCII); lang="it" (Italian)'
   ```
 
 4. You have a MIME Content-Type string and want to add the type's description as a comment:
@@ -175,7 +175,7 @@ default class:
   // will return 'baz'
 
   $ext = new Extension('baz');
-  $default_type = $ext->getDefaultExtension();
+  $default_type = $ext->getDefaultType();
   // will return 'foo/bar'
   ```
 
