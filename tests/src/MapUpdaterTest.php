@@ -164,6 +164,40 @@ class MapUpdaterTest extends MimeMapTestBase
         $this->fileSystem->remove(__DIR__ . '/../fixtures/MiniMap.php');
     }
 
+    public function testWriteMapToPhpClassFileSpecialCharacters(): void
+    {
+        $file = $this->fileSystem->tempnam(sys_get_temp_dir(), 'mimemap');
+        $this->fileSystem->copy(__DIR__ . '/../fixtures/MiniMap.php.test', $file, true);
+        $description = 'It\'s a $1 \\0 C:\\\\temp\\ "test"; really';
+        $this->updater->applyOverrides([
+            ['addTypeExtensionMapping', ['bing/bong', 'binbon']],
+            ['addTypeDescription', ['bing/bong', $description]],
+        ]);
+
+        // Write twice, the second time the description is in the replaced map.
+        for ($i = 0; $i < 2; $i++) {
+            $this->updater->writeMapToPhpClassFile($file);
+            $content = file_get_contents($file);
+            assert(is_string($content));
+            $this->assertStringContainsString(var_export($description, true), $content);
+            $this->assertSame(1, substr_count($content, 'binbon\' =>'));
+            $this->assertStringEndsWith(");\n    // phpcs:enable\n}\n", $content);
+        }
+        $this->fileSystem->remove($file);
+    }
+
+    public function testWriteDefaultMapToPhpClassFile(): void
+    {
+        $map = MapHandler::map(MapHandler::DEFAULT_MAP_CLASS);
+        $file = $this->fileSystem->tempnam(sys_get_temp_dir(), 'mimemap');
+        $this->fileSystem->copy($map->getFileName(), $file, true);
+        $this->updater->selectBaseMap(MapHandler::DEFAULT_MAP_CLASS);
+        $this->updater->writeMapToPhpClassFile($file);
+        $this->assertFileEquals($map->getFileName(), $file);
+        $this->fileSystem->remove($file);
+        $map->reset();
+    }
+
     public function testWriteMapToPhpClassFileFailure(): void
     {
         $this->fileSystem->copy(__DIR__ . '/../fixtures/MiniMap.php.test', __DIR__ . '/../fixtures/MiniMap.php');

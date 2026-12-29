@@ -228,9 +228,15 @@ class MapUpdater
             throw new \RuntimeException('Failed loading file ' . $destinationFile);
         }
 
-        $newContent = preg_replace(
-            '#protected static \$map = (.+?);#s',
-            "protected static \$map = " . preg_replace('/\s+$/m', '', var_export($this->map->getMapArray(), true)) . ";",
+        $map = "protected static \$map = " . preg_replace('/\s+$/m', '', var_export($this->map->getMapArray(), true)) . ";";
+        // Skip over quoted strings, they may contain a semicolon. Use a callback
+        // as the map may contain sequences like '$1', that are special in a
+        // replacement string.
+        $newContent = preg_replace_callback(
+            <<<'REGEX'
+            #protected static \$map = (?:[^';]|'(?:[^'\\]|\\.)*+')*+;#s
+            REGEX,
+            fn (): string => $map,
             $content
         );
         file_put_contents($destinationFile, $newContent);
