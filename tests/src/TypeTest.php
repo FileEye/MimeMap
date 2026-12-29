@@ -647,6 +647,22 @@ class TypeTest extends MimeMapTestBase
         $this->assertSame('image/png; foo="bar"; baz="val" (this is a comment)', $res);
     }
 
+    public function testParameterNameCase(): void
+    {
+        $mt = new Type('text/plain; Charset=UTF-8');
+        $this->assertTrue($mt->hasParameter('charset'));
+        $this->assertSame('UTF-8', $mt->getParameter('CHARSET')->getValue());
+        $this->assertSame('Charset', $mt->getParameter('charset')->getName());
+        $this->assertSame(['charset'], array_keys($mt->getParameters()));
+        $this->assertSame('text/plain; Charset="UTF-8"', $mt->toString());
+
+        $mt->addParameter('charset', 'us-ascii');
+        $this->assertSame('text/plain; charset="us-ascii"', $mt->toString());
+
+        $mt->removeParameter('CharSet');
+        $this->assertFalse($mt->hasParameters());
+    }
+
     public function testRemoveParameter(): void
     {
         $mt = new Type('image/png; foo=bar;baz=val(this is a comment)');

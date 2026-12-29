@@ -58,7 +58,7 @@ class Type implements TypeInterface
     protected array $descriptions = [];
 
     /**
-     * Optional MIME parameters.
+     * Optional MIME parameters, keyed by lowercase name.
      *
      * @var array<string,TypeParameter>
      */
@@ -154,25 +154,26 @@ class Type implements TypeInterface
 
     public function hasParameter(string $name): bool
     {
-        return isset($this->parameters[$name]);
+        return isset($this->parameters[strtolower($name)]);
     }
 
     public function getParameter(string $name): TypeParameter
     {
         if ($this->hasParameter($name)) {
-            return $this->parameters[$name];
+            return $this->parameters[strtolower($name)];
         }
         throw new UndefinedException("Parameter $name is not defined");
     }
 
     public function addParameter(string $name, string $value, ?string $comment = null): void
     {
-        $this->parameters[$name] = new TypeParameter($name, $value, $comment);
+        // Parameter names are case-insensitive, see RFC 2045 section 5.1.
+        $this->parameters[strtolower($name)] = new TypeParameter($name, $value, $comment);
     }
 
     public function removeParameter(string $name): void
     {
-        unset($this->parameters[$name]);
+        unset($this->parameters[strtolower($name)]);
     }
 
     public function toString(int $format = Type::FULL_TEXT): string
