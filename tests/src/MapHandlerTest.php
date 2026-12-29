@@ -98,6 +98,14 @@ class MapHandlerTest extends MimeMapTestBase
         $this->assertFalse($this->map->removeType('axx/axx'));
     }
 
+    public function testRemoveAliasOfOtherType(): void
+    {
+        $this->map->setExtensionDefaultType('pdf', 'application/x-pdf');
+        $this->assertFalse($this->map->removeTypeAlias('text/plain', 'application/x-pdf'));
+        $this->assertTrue($this->map->hasAlias('application/x-pdf'));
+        $this->assertSame(['application/x-pdf', 'application/pdf'], (new Extension('pdf'))->getTypes());
+    }
+
     public function testGetExtensionTypesAfterTypeExtensionMappingRemoval(): void
     {
         $this->expectException(MappingException::class);
