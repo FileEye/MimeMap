@@ -632,6 +632,16 @@ class TypeTest extends MimeMapTestBase
         $this->assertTrue((new Type('application/javascript'))->wildcardMatch('application/java*'));
         $this->assertTrue((new Type('application/java-serialized-object'))->wildcardMatch('application/java-*'));
         $this->assertFalse((new Type('application/javascript'))->wildcardMatch('application/java-*'));
+
+        // Characters other than '*' are literals.
+        $this->assertTrue((new Type('application/atom+xml'))->wildcardMatch('application/*+xml'));
+        $this->assertFalse((new Type('application/xml'))->wildcardMatch('application/*+xml'));
+        $this->assertFalse((new Type('application/vndxfoo'))->wildcardMatch('application/vnd.*'));
+
+        // The entire type must match.
+        $this->assertFalse((new Type('notimage/png'))->wildcardMatch('image/*'));
+        $this->assertTrue((new Type('application/zip'))->wildcardMatch('application/*zip'));
+        $this->assertFalse((new Type('application/zipped'))->wildcardMatch('application/*zip'));
     }
 
     public function testAddParameter(): void

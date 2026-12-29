@@ -221,13 +221,10 @@ class Type implements TypeInterface
             return false;
         }
 
-        $wildcardRe = strtr($wildcardType->toString(static::SHORT_TEXT), [
-            '/' => '\\/',
-            '*' => '.*',
-        ]);
+        $wildcardRe = str_replace('\*', '.*', preg_quote($wildcardType->toString(static::SHORT_TEXT), '/'));
         $subject = $this->toString(static::SHORT_TEXT);
 
-        return preg_match("/{$wildcardRe}/", $subject) === 1;
+        return preg_match("/^{$wildcardRe}$/Ds", $subject) === 1;
     }
 
     public function buildTypesList(): array
