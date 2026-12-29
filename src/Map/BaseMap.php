@@ -148,6 +148,25 @@ abstract class BaseMap implements MapInterface
     }
 
     /**
+     * Searches a value in a subentry of the map.
+     *
+     * Values are compared as strings. A loose comparison would consider
+     * different numeric strings, for example '1' and '001', to be equal.
+     *
+     * @param scalar $value
+     *   The value to search.
+     * @param MapSubEntry $values
+     *   The values of the subentry.
+     *
+     * @return int|false
+     *   The key of the value, or false if the value is not present.
+     */
+    private function searchValue(bool|float|int|string $value, array $values): int|false
+    {
+        return array_search((string) $value, array_map('strval', $values), true);
+    }
+
+    /**
      * Adds an entry to the map.
      *
      * Checks that no duplicate entries are made.
@@ -168,7 +187,7 @@ abstract class BaseMap implements MapInterface
         if (!isset(static::$map[$entry][$entryKey][$subEntry])) {
             static::$map[$entry][$entryKey][$subEntry] = [$value];
         } else {
-            if (array_search($value, static::$map[$entry][$entryKey][$subEntry]) === false) {
+            if ($this->searchValue($value, static::$map[$entry][$entryKey][$subEntry]) === false) {
                 static::$map[$entry][$entryKey][$subEntry][] = $value;
             }
         }
@@ -198,7 +217,7 @@ abstract class BaseMap implements MapInterface
         }
 
         // Return false if no value.
-        $k = array_search($value, static::$map[$entry][$entryKey][$subEntry]);
+        $k = $this->searchValue($value, static::$map[$entry][$entryKey][$subEntry]);
         if ($k === false) {
             return false;
         }
@@ -250,7 +269,7 @@ abstract class BaseMap implements MapInterface
         }
 
         // Throw exception if no entry-value pair.
-        $k = array_search($value, static::$map[$entry][$entryKey][$subEntry]);
+        $k = $this->searchValue($value, static::$map[$entry][$entryKey][$subEntry]);
         if ($k === false) {
             throw new MappingException("Cannot set '{$value}' as default for '{$entryKey}', '{$value}' not associated to '{$entryKey}'");
         }

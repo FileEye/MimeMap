@@ -71,6 +71,24 @@ class MapHandlerTest extends MimeMapTestBase
         $this->assertSame(['bingo/bongo', 'boing/being'], (new Extension('bngbng'))->getTypes());
     }
 
+    public function testNumericExtensions(): void
+    {
+        foreach (['1', '001', '1e0'] as $extension) {
+            $this->map->addTypeExtensionMapping('bingo/bongo', $extension);
+        }
+        $this->assertEquals(['1', '001', '1e0'], $this->map->getTypeExtensions('bingo/bongo'));
+        $this->assertCount(3, $this->map->getTypeExtensions('bingo/bongo'));
+
+        $this->map->setTypeDefaultExtension('bingo/bongo', '001');
+        $this->assertSame('001', (new Type('bingo/bongo'))->getDefaultExtension());
+
+        $this->assertFalse($this->map->removeTypeExtensionMapping('bingo/bongo', '01'));
+        $this->assertTrue($this->map->removeTypeExtensionMapping('bingo/bongo', 1));
+        $this->assertSame(['001', '1e0'], $this->map->getTypeExtensions('bingo/bongo'));
+        $this->assertFalse($this->map->hasExtension('1'));
+        $this->assertSame(['bingo/bongo'], (new Extension('001'))->getTypes());
+    }
+
     public function testRemove(): void
     {
         $this->assertSame(['txt', 'text', 'conf', 'def', 'list', 'log', 'in', 'asc'], (new Type('text/plain'))->getExtensions());
