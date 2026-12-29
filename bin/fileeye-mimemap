@@ -5,6 +5,7 @@
  */
 
 use Composer\InstalledVersions;
+use FileEye\MimeMap\Command\CommonCrawlCommand;
 use FileEye\MimeMap\Command\UpdateCommand;
 use FileEye\MimeMap\Version;
 use Symfony\Component\Console\Application;
@@ -22,4 +23,5 @@ $application = new Application(
     InstalledVersions::getPrettyVersion('fileeye/mimemap') ?? 'n/a'
 );
 $application->addCommand(new UpdateCommand());
+$application->addCommand(new CommonCrawlCommand());
 $application->run();

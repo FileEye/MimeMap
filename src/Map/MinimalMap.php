@@ -15,114 +15,6 @@ class MinimalMap extends AbstractMap
     protected static ?array $backupMap;
 
     /**
-     * MIME types selected from Common Crawl's top-100 distributions.
-     *
-     * @var list<string>
-     */
-    public const MIME_TYPES = [
-        '<other>',
-        'application/atom+xml',
-        'application/calendar',
-        'application/download',
-        'application/epub+zip',
-        'application/force-download',
-        'application/gpx+xml',
-        'application/ics',
-        'application/javascript',
-        'application/json',
-        'application/ld+json',
-        'application/marc',
-        'application/msword',
-        'application/octet-stream',
-        'application/pdf',
-        'application/pgp-encrypted',
-        'application/pgp-signature',
-        'application/postscript',
-        'application/rdf+xml',
-        'application/rss+xml',
-        'application/rtf',
-        'application/save-to-disk',
-        'application/text',
-        'application/unknown',
-        'application/vnd.android.package-archive',
-        'application/vnd.google-earth.kml+xml',
-        'application/vnd.google-earth.kmz',
-        'application/vnd.ms-excel',
-        'application/vnd.ms-powerpoint',
-        'application/vnd.ms-word',
-        'application/vnd.oasis.opendocument.text',
-        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'application/xhtml+xml',
-        'application/xml',
-        'application/zip',
-        'application/x-bibtex',
-        'application/x-bittorrent',
-        'application/x-debian-package',
-        'application/x-download',
-        'application/x-endnote-refer',
-        'application/x-gzip',
-        'application/x-httpd-php',
-        'application/x-java-jnlp-file',
-        'application/x-javascript',
-        'application/x-json',
-        'application/x-mobipocket-ebook',
-        'application/x-msdownload',
-        'application/x-netcdf',
-        'application/x-research-info-systems',
-        'application/x-shockwave-flash',
-        'application/x-tar',
-        'application/x-tex',
-        'application/x-troff-man',
-        'application/x-zip-compressed',
-        'audio/mpeg',
-        'audio/x-mpegurl',
-        'audio/x-scpls',
-        'audio/x-wav',
-        'binary/octet-stream',
-        'image/gif',
-        'image/jpeg',
-        'image/jpg',
-        'image/jp2',
-        'image/png',
-        'image/pjpeg',
-        'image/svg+xml',
-        'image/tiff',
-        'image/vnd.djvu',
-        'image/webp',
-        'message/rfc822',
-        'text/calendar',
-        'text/css',
-        'text/csv',
-        'text/directory',
-        'text/enriched',
-        'text/html',
-        'text/javascript',
-        'text/markdown',
-        'text/plain',
-        'text/prs.lines.tag',
-        'text/tab-separated-values',
-        'text/turtle',
-        'text/vcard',
-        'text/x-bibtex',
-        'text/x-c',
-        'text/x-csrc',
-        'text/x-diff',
-        'text/x-patch',
-        'text/x-perl',
-        'text/x-python',
-        'text/x-java',
-        'text/x-sql',
-        'text/x-vcard',
-        'text/xml',
-        'unknown/unknown',
-        'video/mp4',
-        'video/webm',
-        'video/x-ms-asf',
-    ];
-
-    /**
      * The self-contained mapping data for this minimal map.
      *
      * @var MimeMap
@@ -475,58 +367,6 @@ class MinimalMap extends AbstractMap
         0 => 'docx',
       ),
     ),
-    'application/xhtml+xml' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'XHTML page',
-        1 => 'XHTML: Extensible HyperText Markup Language',
-      ),
-      'e' =>
-      array (
-        0 => 'xhtml',
-        1 => 'xht',
-        2 => 'html',
-        3 => 'htm',
-      ),
-    ),
-    'application/xml' =>
-    array (
-      'a' =>
-      array (
-        0 => 'text/xml',
-      ),
-      'desc' =>
-      array (
-        0 => 'XML document',
-        1 => 'XML: eXtensible Markup Language',
-      ),
-      'e' =>
-      array (
-        0 => 'xml',
-        1 => 'xsl',
-        2 => 'xbl',
-        3 => 'xsd',
-        4 => 'rng',
-      ),
-    ),
-    'application/zip' =>
-    array (
-      'a' =>
-      array (
-        0 => 'application/x-zip-compressed',
-        1 => 'application/x-zip',
-      ),
-      'desc' =>
-      array (
-        0 => 'Zip archive',
-      ),
-      'e' =>
-      array (
-        0 => 'zip',
-        1 => 'zipx',
-      ),
-    ),
     'application/x-bittorrent' =>
     array (
       'desc' =>
@@ -633,6 +473,58 @@ class MinimalMap extends AbstractMap
         0 => 'man',
       ),
     ),
+    'application/xhtml+xml' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'XHTML page',
+        1 => 'XHTML: Extensible HyperText Markup Language',
+      ),
+      'e' =>
+      array (
+        0 => 'xhtml',
+        1 => 'xht',
+        2 => 'html',
+        3 => 'htm',
+      ),
+    ),
+    'application/xml' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/xml',
+      ),
+      'desc' =>
+      array (
+        0 => 'XML document',
+        1 => 'XML: eXtensible Markup Language',
+      ),
+      'e' =>
+      array (
+        0 => 'xml',
+        1 => 'xsl',
+        2 => 'xbl',
+        3 => 'xsd',
+        4 => 'rng',
+      ),
+    ),
+    'application/zip' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-zip-compressed',
+        1 => 'application/x-zip',
+      ),
+      'desc' =>
+      array (
+        0 => 'Zip archive',
+      ),
+      'e' =>
+      array (
+        0 => 'zip',
+        1 => 'zipx',
+      ),
+    ),
     'audio/mpeg' =>
     array (
       'a' =>
@@ -705,25 +597,6 @@ class MinimalMap extends AbstractMap
         0 => 'gif',
       ),
     ),
-    'image/jpeg' =>
-    array (
-      'a' =>
-      array (
-        0 => 'image/pjpeg',
-      ),
-      'desc' =>
-      array (
-        0 => 'JPEG image',
-        1 => 'JPEG: Joint Photographic Experts Group',
-      ),
-      'e' =>
-      array (
-        0 => 'jpeg',
-        1 => 'jpg',
-        2 => 'jpe',
-        3 => 'jfif',
-      ),
-    ),
     'image/jp2' =>
     array (
       'a' =>
@@ -741,6 +614,25 @@ class MinimalMap extends AbstractMap
       array (
         0 => 'jp2',
         1 => 'jpg2',
+      ),
+    ),
+    'image/jpeg' =>
+    array (
+      'a' =>
+      array (
+        0 => 'image/pjpeg',
+      ),
+      'desc' =>
+      array (
+        0 => 'JPEG image',
+        1 => 'JPEG: Joint Photographic Experts Group',
+      ),
+      'e' =>
+      array (
+        0 => 'jpeg',
+        1 => 'jpg',
+        2 => 'jpe',
+        3 => 'jfif',
       ),
     ),
     'image/png' =>
@@ -1030,29 +922,6 @@ class MinimalMap extends AbstractMap
         1 => 'patch',
       ),
     ),
-    'text/x-python' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Python script',
-      ),
-      'e' =>
-      array (
-        0 => 'py',
-        1 => 'wsgi',
-      ),
-    ),
-    'text/x-java' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Java source code',
-      ),
-      'e' =>
-      array (
-        0 => 'java',
-      ),
-    ),
     'video/mp4' =>
     array (
       'a' =>
@@ -1084,401 +953,6 @@ class MinimalMap extends AbstractMap
       'e' =>
       array (
         0 => 'webm',
-      ),
-    ),
-  ),
-  'a' =>
-  array (
-    'application/gpx' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/gpx+xml',
-      ),
-    ),
-    'application/x-gpx+xml' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/gpx+xml',
-      ),
-    ),
-    'application/x-gpx' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/gpx+xml',
-      ),
-    ),
-    'application/vnd.ms-word' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/msword',
-      ),
-    ),
-    'application/x-msword' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/msword',
-      ),
-    ),
-    'zz-application/zz-winassoc-doc' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/msword',
-      ),
-    ),
-    'application/x-pdf' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/pdf',
-      ),
-    ),
-    'image/pdf' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/pdf',
-      ),
-    ),
-    'application/acrobat' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/pdf',
-      ),
-    ),
-    'application/nappdf' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/pdf',
-      ),
-    ),
-    'application/pgp' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/pgp-encrypted',
-      ),
-    ),
-    'text/rdf' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/rdf+xml',
-      ),
-    ),
-    'text/rss' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/rss+xml',
-      ),
-    ),
-    'text/rtf' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/rtf',
-      ),
-    ),
-    'application/msexcel' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.ms-excel',
-      ),
-    ),
-    'application/x-msexcel' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.ms-excel',
-      ),
-    ),
-    'zz-application/zz-winassoc-xls' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.ms-excel',
-      ),
-    ),
-    'application/powerpoint' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.ms-powerpoint',
-      ),
-    ),
-    'application/mspowerpoint' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.ms-powerpoint',
-      ),
-    ),
-    'application/x-mspowerpoint' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/vnd.ms-powerpoint',
-      ),
-    ),
-    'text/xml' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/xml',
-      ),
-    ),
-    'application/x-zip-compressed' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/zip',
-      ),
-    ),
-    'application/x-zip' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/zip',
-      ),
-    ),
-    'application/x-ms-dos-executable' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/x-msdownload',
-      ),
-    ),
-    'application/x-gtar' =>
-    array (
-      't' =>
-      array (
-        0 => 'application/x-tar',
-      ),
-    ),
-    'audio/x-mp3' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/mpeg',
-      ),
-    ),
-    'audio/x-mpg' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/mpeg',
-      ),
-    ),
-    'audio/x-mpeg' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/mpeg',
-      ),
-    ),
-    'audio/mp3' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/mpeg',
-      ),
-    ),
-    'audio/mpegurl' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-mpegurl',
-      ),
-    ),
-    'application/m3u' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-mpegurl',
-      ),
-    ),
-    'audio/x-mp3-playlist' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-mpegurl',
-      ),
-    ),
-    'audio/m3u' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-mpegurl',
-      ),
-    ),
-    'audio/x-m3u' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-mpegurl',
-      ),
-    ),
-    'application/pls' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-scpls',
-      ),
-    ),
-    'audio/scpls' =>
-    array (
-      't' =>
-      array (
-        0 => 'audio/x-scpls',
-      ),
-    ),
-    'image/pjpeg' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/jpeg',
-      ),
-    ),
-    'image/jpeg2000' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/jp2',
-      ),
-    ),
-    'image/jpeg2000-image' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/jp2',
-      ),
-    ),
-    'image/x-jpeg2000-image' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/jp2',
-      ),
-    ),
-    'image/x-djvu' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/vnd.djvu',
-      ),
-    ),
-    'image/x.djvu' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/vnd.djvu',
-      ),
-    ),
-    'text/x-vcalendar' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/calendar',
-      ),
-    ),
-    'application/ics' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/calendar',
-      ),
-    ),
-    'text/x-comma-separated-values' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/csv',
-      ),
-    ),
-    'text/x-csv' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/csv',
-      ),
-    ),
-    'application/x-javascript' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/javascript',
-      ),
-    ),
-    'application/javascript' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/javascript',
-      ),
-    ),
-    'text/jscript' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/javascript',
-      ),
-    ),
-    'text/x-markdown' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/markdown',
-      ),
-    ),
-    'text/directory' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/vcard',
-      ),
-    ),
-    'text/x-vcard' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/vcard',
-      ),
-    ),
-    'text/x-c' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/x-csrc',
-      ),
-    ),
-    'text/x-diff' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/x-patch',
-      ),
-    ),
-    'video/mp4v-es' =>
-    array (
-      't' =>
-      array (
-        0 => 'video/mp4',
-      ),
-    ),
-    'video/x-m4v' =>
-    array (
-      't' =>
-      array (
-        0 => 'video/mp4',
       ),
     ),
   ),
@@ -1837,13 +1311,6 @@ class MinimalMap extends AbstractMap
       't' =>
       array (
         0 => 'text/plain',
-      ),
-    ),
-    'java' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/x-java',
       ),
     ),
     'jfif' =>
@@ -2233,13 +1700,6 @@ class MinimalMap extends AbstractMap
         0 => 'application/postscript',
       ),
     ),
-    'py' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/x-python',
-      ),
-    ),
     'rdf' =>
     array (
       't' =>
@@ -2422,13 +1882,6 @@ class MinimalMap extends AbstractMap
         0 => 'image/webp',
       ),
     ),
-    'wsgi' =>
-    array (
-      't' =>
-      array (
-        0 => 'text/x-python',
-      ),
-    ),
     'xbl' =>
     array (
       't' =>
@@ -2546,6 +1999,401 @@ class MinimalMap extends AbstractMap
       't' =>
       array (
         0 => 'application/zip',
+      ),
+    ),
+  ),
+  'a' =>
+  array (
+    'application/acrobat' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/pdf',
+      ),
+    ),
+    'application/gpx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/gpx+xml',
+      ),
+    ),
+    'application/ics' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/calendar',
+      ),
+    ),
+    'application/javascript' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/javascript',
+      ),
+    ),
+    'application/m3u' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mpegurl',
+      ),
+    ),
+    'application/msexcel' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.ms-excel',
+      ),
+    ),
+    'application/mspowerpoint' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.ms-powerpoint',
+      ),
+    ),
+    'application/nappdf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/pdf',
+      ),
+    ),
+    'application/pgp' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/pgp-encrypted',
+      ),
+    ),
+    'application/pls' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-scpls',
+      ),
+    ),
+    'application/powerpoint' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.ms-powerpoint',
+      ),
+    ),
+    'application/vnd.ms-word' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/msword',
+      ),
+    ),
+    'application/x-gpx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/gpx+xml',
+      ),
+    ),
+    'application/x-gpx+xml' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/gpx+xml',
+      ),
+    ),
+    'application/x-gtar' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-tar',
+      ),
+    ),
+    'application/x-javascript' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/javascript',
+      ),
+    ),
+    'application/x-ms-dos-executable' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-msdownload',
+      ),
+    ),
+    'application/x-msexcel' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.ms-excel',
+      ),
+    ),
+    'application/x-mspowerpoint' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.ms-powerpoint',
+      ),
+    ),
+    'application/x-msword' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/msword',
+      ),
+    ),
+    'application/x-pdf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/pdf',
+      ),
+    ),
+    'application/x-zip' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/zip',
+      ),
+    ),
+    'application/x-zip-compressed' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/zip',
+      ),
+    ),
+    'audio/m3u' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mpegurl',
+      ),
+    ),
+    'audio/mp3' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/mpeg',
+      ),
+    ),
+    'audio/mpegurl' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mpegurl',
+      ),
+    ),
+    'audio/scpls' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-scpls',
+      ),
+    ),
+    'audio/x-m3u' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mpegurl',
+      ),
+    ),
+    'audio/x-mp3' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/mpeg',
+      ),
+    ),
+    'audio/x-mp3-playlist' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mpegurl',
+      ),
+    ),
+    'audio/x-mpeg' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/mpeg',
+      ),
+    ),
+    'audio/x-mpg' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/mpeg',
+      ),
+    ),
+    'image/jpeg2000' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jp2',
+      ),
+    ),
+    'image/jpeg2000-image' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jp2',
+      ),
+    ),
+    'image/pdf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/pdf',
+      ),
+    ),
+    'image/pjpeg' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jpeg',
+      ),
+    ),
+    'image/x-djvu' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/vnd.djvu',
+      ),
+    ),
+    'image/x-jpeg2000-image' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/jp2',
+      ),
+    ),
+    'image/x.djvu' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/vnd.djvu',
+      ),
+    ),
+    'text/directory' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/vcard',
+      ),
+    ),
+    'text/jscript' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/javascript',
+      ),
+    ),
+    'text/rdf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/rdf+xml',
+      ),
+    ),
+    'text/rss' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/rss+xml',
+      ),
+    ),
+    'text/rtf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/rtf',
+      ),
+    ),
+    'text/x-c' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-csrc',
+      ),
+    ),
+    'text/x-comma-separated-values' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/csv',
+      ),
+    ),
+    'text/x-csv' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/csv',
+      ),
+    ),
+    'text/x-diff' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-patch',
+      ),
+    ),
+    'text/x-markdown' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/markdown',
+      ),
+    ),
+    'text/x-vcalendar' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/calendar',
+      ),
+    ),
+    'text/x-vcard' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/vcard',
+      ),
+    ),
+    'text/xml' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/xml',
+      ),
+    ),
+    'video/mp4v-es' =>
+    array (
+      't' =>
+      array (
+        0 => 'video/mp4',
+      ),
+    ),
+    'video/x-m4v' =>
+    array (
+      't' =>
+      array (
+        0 => 'video/mp4',
+      ),
+    ),
+    'zz-application/zz-winassoc-doc' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/msword',
+      ),
+    ),
+    'zz-application/zz-winassoc-xls' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.ms-excel',
       ),
     ),
   ),
