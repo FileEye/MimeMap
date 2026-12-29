@@ -85,6 +85,7 @@ class Type implements TypeInterface
     public function setMedia(string $media): TypeInterface
     {
         $this->media = $media;
+        $this->descriptions = [];
         return $this;
     }
 
@@ -116,6 +117,7 @@ class Type implements TypeInterface
     public function setSubType(string $subType): TypeInterface
     {
         $this->subType = $subType;
+        $this->descriptions = [];
         return $this;
     }
 
