@@ -4,6 +4,7 @@ namespace FileEye\MimeMap;
 
 use FileEye\MimeMap\Map\DefaultMap;
 use FileEye\MimeMap\Map\MimeMapInterface;
+use FileEye\MimeMap\Map\MinimalMap;
 
 /**
  * Class for managing map singletons.
@@ -14,6 +15,11 @@ abstract class MapHandler
      * The default map PHP class.
      */
     const DEFAULT_MAP_CLASS = DefaultMap::class;
+
+    /**
+     * The minimal map PHP class.
+     */
+    const MINIMAL_MAP_CLASS = MinimalMap::class;
 
     /**
      * The default map class to use.
@@ -49,5 +55,13 @@ abstract class MapHandler
         $instance = $mapClass::getInstance();
         assert($instance instanceof MimeMapInterface);
         return $instance;
+    }
+
+    /**
+     * Returns the minimal map instance.
+     */
+    public static function minimalMap(): MimeMapInterface
+    {
+        return static::map(self::MINIMAL_MAP_CLASS);
     }
 }

@@ -12,6 +12,7 @@ namespace FileEye\MimeMap\Map;
 class DefaultMap extends AbstractMap
 {
     protected static $instance;
+    protected static ?array $backupMap;
 
     public function getFileName(): string
     {

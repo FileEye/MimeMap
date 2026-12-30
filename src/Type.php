@@ -2,7 +2,9 @@
 
 namespace FileEye\MimeMap;
 
+use FileEye\MimeMap\Map\DefaultMap;
 use FileEye\MimeMap\Map\MimeMapInterface;
+use FileEye\MimeMap\Map\MinimalMap;
 
 /**
  * Class for working with MIME types
@@ -210,7 +212,7 @@ class Type implements TypeInterface
 
     public function isAlias(): bool
     {
-        return $this->map->hasAlias($this->toString(static::SHORT_TEXT));
+        return $this->getLookupMap()->hasAlias($this->toString(static::SHORT_TEXT));
     }
 
     public function wildcardMatch(string $wildcard): bool
@@ -233,15 +235,16 @@ class Type implements TypeInterface
     public function buildTypesList(): array
     {
         $subject = $this->toString(static::SHORT_TEXT);
+        $map = $this->getLookupMap();
 
         // Find all types.
         $types = [];
         if (!$this->isWildcard()) {
-            if ($this->map->hasType($subject)) {
+            if ($map->hasType($subject)) {
                 $types[] = $subject;
             }
         } else {
-            foreach ($this->map->listTypes($subject) as $t) {
+            foreach ($map->listTypes($subject) as $t) {
                 $types[] = $t;
             }
         }
@@ -249,8 +252,27 @@ class Type implements TypeInterface
         if (!empty($types)) {
             return $types;
         }
-
         throw new MappingException('No MIME type found for ' . $subject . ' in map');
+    }
+
+    /**
+     * Selects the minimal map first, then the full map when it has no match.
+     */
+    protected function getLookupMap(): MimeMapInterface
+    {
+        if (!$this->map instanceof MinimalMap) {
+            return $this->map;
+        }
+
+        $subject = $this->toString(static::SHORT_TEXT);
+        if ($this->map->hasType($subject) || $this->map->hasAlias($subject)) {
+            return $this->map;
+        }
+        if ($this->isWildcard() && !empty($this->map->listTypes($subject))) {
+            return $this->map;
+        }
+
+        return MapHandler::map(DefaultMap::class);
     }
 
     /**
@@ -262,13 +284,16 @@ class Type implements TypeInterface
      */
     protected function getUnaliasedType(): TypeInterface
     {
-        return $this->isAlias() ? new static($this->map->getAliasTypes($this->toString(static::SHORT_TEXT))[0]) : $this;
+        $map = $this->getLookupMap();
+        return $map->hasAlias($this->toString(static::SHORT_TEXT))
+            ? new static($map->getAliasTypes($this->toString(static::SHORT_TEXT))[0], get_class($map))
+            : $this;
     }
 
     public function hasDescription(): bool
     {
         if ($this->descriptions === []) {
-            $this->descriptions = $this->map->getTypeDescriptions($this->getUnaliasedType()->toString(static::SHORT_TEXT));
+            $this->descriptions = $this->getLookupMap()->getTypeDescriptions($this->getUnaliasedType()->toString(static::SHORT_TEXT));
         }
         return isset($this->descriptions[0]);
     }
@@ -289,8 +314,9 @@ class Type implements TypeInterface
 
     public function getAliases(): array
     {
+        $map = $this->getLookupMap();
         // Fail if the current type is an alias already.
-        if ($this->isAlias()) {
+        if ($map->hasAlias($this->toString(static::SHORT_TEXT))) {
             $subject = $this->toString(static::SHORT_TEXT);
             throw new MappingException("Cannot get aliases for '{$subject}', it is an alias itself");
         }
@@ -298,7 +324,7 @@ class Type implements TypeInterface
         // Build the array of aliases.
         $aliases = [];
         foreach ($this->buildTypesList() as $t) {
-            foreach ($this->map->getTypeAliases((string) $t) as $a) {
+            foreach ($map->getTypeAliases((string) $t) as $a) {
                 $aliases[$a] = $a;
             }
         }
@@ -310,11 +336,12 @@ class Type implements TypeInterface
     {
         $unaliasedType = $this->getUnaliasedType();
         $subject = $unaliasedType->toString(static::SHORT_TEXT);
+        $map = $this->getLookupMap();
 
         if (!$unaliasedType->isWildcard()) {
-            $proceed = $this->map->hasType($subject);
+            $proceed = $map->hasType($subject);
         } else {
-            $proceed = count($this->map->listTypes($subject)) === 1;
+            $proceed = count($map->listTypes($subject)) === 1;
         }
 
         if ($proceed) {
@@ -326,10 +353,11 @@ class Type implements TypeInterface
 
     public function getExtensions(): array
     {
+        $map = $this->getLookupMap();
         // Build the array of extensions.
         $extensions = [];
         foreach ($this->getUnaliasedType()->buildTypesList() as $t) {
-            foreach ($this->map->getTypeExtensions((string) $t) as $e) {
+            foreach ($map->getTypeExtensions((string) $t) as $e) {
                 $extensions[$e] = $e;
             }
         }

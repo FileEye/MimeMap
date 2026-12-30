@@ -2,8 +2,10 @@
 
 namespace FileEye\MimeMap;
 
+use FileEye\MimeMap\Map\DefaultMap;
 use FileEye\MimeMap\Map\EmptyMap;
 use FileEye\MimeMap\Map\MimeMapInterface;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * Compiles the MIME type to file extension map.
@@ -30,6 +32,22 @@ class MapUpdater
     public static function getDefaultMapBuildFile(): string
     {
         return __DIR__ . '/../resources/default_map_build.yml';
+    }
+
+    /**
+     * Returns the build script for the minimal MIME type map.
+     */
+    public static function getMinimalMapBuildFile(): string
+    {
+        return __DIR__ . '/../resources/minimal_map_build.yml';
+    }
+
+    /**
+     * Returns the file containing the Common Crawl MIME type list.
+     */
+    public static function getMinimalMapTypesFile(): string
+    {
+        return __DIR__ . '/../resources/minimal_map_types.yml';
     }
 
     /**
@@ -98,6 +116,98 @@ class MapUpdater
         $this->map->sort();
 
         return $errors;
+    }
+
+    /**
+     * Copies selected MIME types from the full map into the map being built.
+     *
+     * Types absent from the full map are ignored, as Common Crawl's top list
+     * can include MIME types not present in the source map.
+     *
+     * @param list<string> $types
+     *   The MIME types to copy.
+     *
+     * @return list<string>
+     *   A list of error messages.
+     */
+    public function loadMapFromDefaultMap(array $types): array
+    {
+        $selectedTypes = array_fill_keys($types, true);
+
+        $source = DefaultMap::getInstance()->getMapArray();
+        $aliases = [];
+
+        foreach ($source['t'] as $type => $entry) {
+            if (!isset($selectedTypes[$type])) {
+                continue;
+            }
+
+            foreach ($entry['desc'] ?? [] as $description) {
+                $this->map->addTypeDescription((string) $type, (string) $description);
+            }
+            foreach ($entry['e'] ?? [] as $extension) {
+                $this->map->addTypeExtensionMapping((string) $type, (string) $extension);
+            }
+            foreach ($entry['a'] ?? [] as $alias) {
+                $aliases[$alias] = true;
+            }
+        }
+
+        foreach ($source['t'] as $type => $entry) {
+            if (!isset($selectedTypes[$type])) {
+                continue;
+            }
+            foreach ($entry['a'] ?? [] as $alias) {
+                $this->map->addTypeAlias((string) $type, (string) $alias);
+            }
+        }
+
+        foreach ($aliases as $alias => $_) {
+            foreach ($source['a'][$alias]['e'] ?? [] as $extension) {
+                $this->map->addTypeExtensionMapping((string) $alias, (string) $extension);
+            }
+        }
+
+        foreach ($source['e'] as $extension => $entry) {
+            foreach ($entry['t'] ?? [] as $type) {
+                if ((isset($selectedTypes[$type]) || isset($aliases[$type]))
+                    && !$this->map->hasAlias((string) $type)) {
+                    $this->map->setExtensionDefaultType((string) $extension, (string) $type);
+                    break;
+                }
+            }
+        }
+
+        $this->map->sort();
+        return [];
+    }
+
+    /**
+     * Loads the MIME type list from YAML and copies those types from DefaultMap.
+     *
+     * @param string $typesFile
+     *   The YAML file containing a list of MIME types.
+     *
+     * @return list<string>
+     *   A list of error messages.
+     */
+    public function loadMapFromDefaultMapFile(string $typesFile): array
+    {
+        if (!is_file($typesFile)) {
+            $typesFile = dirname(__DIR__) . '/' . ltrim($typesFile, '/');
+        }
+        $types = Yaml::parseFile($typesFile);
+        if (!is_array($types) || !array_is_list($types)) {
+            throw new SourceUpdateException('Invalid MIME type list in ' . $typesFile);
+        }
+        foreach ($types as $type) {
+            if (!is_string($type)) {
+                throw new SourceUpdateException('Invalid MIME type list in ' . $typesFile);
+            }
+        }
+
+        /** @var list<string> $types */
+        return $this->loadMapFromDefaultMap($types);
     }
 
     /**

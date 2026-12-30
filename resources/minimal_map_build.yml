@@ -1,0 +1,6 @@
+# Build the self-contained minimal map from the current DefaultMap and the
+# Common Crawl MIME type list.
+-
+    - 'Loading selected MIME types from the full map'
+    - loadMapFromDefaultMapFile
+    - [resources/minimal_map_types.yml]

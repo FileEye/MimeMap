@@ -18,6 +18,8 @@ extensions.
 - Provides utility functions for working with and determining info about MIME
   types
 - Map file extensions to MIME types and vice-versa
+- Provides a minimal Common Crawl-based MIME map, with automatic fallback to
+  the complete map for uncommon MIME types
 - Automatically update the mapping between MIME types and file extensions from
   the most authoritative sources available, [Apache's documentation](http://svn.apache.org/viewvc/httpd/httpd/trunk/docs/conf/mime.types?view=log)
   and the [freedesktop.org project](http://freedesktop.org).
@@ -220,6 +222,20 @@ website, merges it with another mapping source from the [freedesktop.org project
 then integrates the result with any overrides specified in the
 `resources/default_map_build.yml` file, and finally updates the PHP file where
 the `\FileEye\MimeMap\Map\DefaultMap` class is stored.
+
+The compact `MinimalMap` is generated from the current default map and the
+Common Crawl type list in `resources/minimal_map_types.yml`. Refresh that list
+from the latest Common Crawl statistics with:
+
+```
+$ fileeye-mimemap commoncrawl:update-mime-types
+```
+
+After updating `DefaultMap` and refreshing the list, rebuild `MinimalMap` with:
+
+```
+$ fileeye-mimemap update --class 'FileEye\MimeMap\Map\MinimalMap' --script resources/minimal_map_build.yml
+```
 
 The `--script` and `--class` options allow specifying a different update logic
 and a different class file to update. Type

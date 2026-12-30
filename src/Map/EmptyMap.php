@@ -11,4 +11,5 @@ namespace FileEye\MimeMap\Map;
 class EmptyMap extends AbstractMap
 {
     protected static $instance;
+    protected static ?array $backupMap;
 }
