@@ -202,7 +202,7 @@ abstract class AbstractMap extends BaseMap implements MimeMapInterface
         $type = $this->normalizeType($type);
         $alias = $this->normalizeType($alias);
 
-        // Return false if the alias does not belong to the type.
+        // Return false if the type is not an alias of the aliased type.
         if (!in_array($type, $this->getAliasTypes($alias), true)) {
             return false;
         }
