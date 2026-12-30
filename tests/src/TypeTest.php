@@ -493,6 +493,30 @@ class TypeTest extends MimeMapTestBase
         new Type($type);
     }
 
+    /**
+     * Data provider for testParseEmptyParameter.
+     *
+     * @return array<string,array<string>>
+     */
+    public static function parseEmptyParameterProvider(): array
+    {
+        return [
+            'trailing semicolon, no parameters' => ['text/html;', 'text/html'],
+            'trailing semicolon and space, no parameters' => ['text/html; ', 'text/html'],
+            'trailing semicolon' => ['text/html; charset=utf-8;', 'text/html; charset="utf-8"'],
+            'consecutive semicolons' => ['text/html;; charset=utf-8; ;a=b', 'text/html; charset="utf-8"; a="b"'],
+            'parameter without value' => ['text/html; flag', 'text/html; flag=""'],
+        ];
+    }
+
+    #[DataProvider('parseEmptyParameterProvider')]
+    public function testParseEmptyParameter(string $type, string $expected): void
+    {
+        $mt = new Type($type);
+        $this->assertFalse($mt->hasParameter(''));
+        $this->assertSame($expected, $mt->toString());
+    }
+
     public function testParseAgain(): void
     {
         $mt = new Type('application/ogg;description=Hello there!;asd=fgh');

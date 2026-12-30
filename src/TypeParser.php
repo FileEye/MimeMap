@@ -45,6 +45,10 @@ class TypeParser
         // Loops through the parameter.
         while ($sub['delimiter_matched']) {
             $sub = static::parseStringPart($typeString, $sub['end_offset'] + 1, ';');
+            if ($sub['string'] === '') {
+                // Nothing between two semicolons, or after a trailing one.
+                continue;
+            }
             $tmp = explode('=', $sub['string'], 2);
             $p_name = trim($tmp[0]);
             $p_val = str_replace('\\"', '"', trim($tmp[1] ?? ''));
