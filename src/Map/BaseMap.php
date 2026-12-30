@@ -57,6 +57,12 @@ abstract class BaseMap implements MapInterface
 
     public static function getInstance(): MapInterface
     {
+        $instanceProperty = (new \ReflectionClass(static::class))->getProperty('instance');
+        if ($instanceProperty->getDeclaringClass()->getName() !== static::class) {
+            throw new \LogicException(
+                sprintf('Map class %s must declare protected static $instance.', static::class)
+            );
+        }
         if (!isset(static::$instance)) {
             static::$instance = new static();
         }

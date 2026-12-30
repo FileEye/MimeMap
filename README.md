@@ -157,7 +157,9 @@ associated to it:
 You can also alter the default map at runtime, either by adding/removing
 mappings, or indicating to MimeMap to use a totally different map. The
 alternative map must be stored in a PHP class that extends from
-`\FileEye\MimeMap\Map\AbstractMap`.
+`\FileEye\MimeMap\Map\AbstractMap`. Each concrete map class must also declare
+its own `protected static $instance;` property. `getInstance()` throws a
+`\LogicException` if the property is inherited instead.
 
 1. You want to add an additional MIME type to extension mapping to the
 default class:
