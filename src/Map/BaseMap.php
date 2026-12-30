@@ -57,7 +57,8 @@ abstract class BaseMap implements MapInterface
 
     public static function getInstance(): MapInterface
     {
-        if (!isset(static::$instance)) {
+        // A class that does not redeclare $instance shares it with its parent.
+        if (!isset(static::$instance) || get_class(static::$instance) !== static::class) {
             static::$instance = new static();
         }
         return static::$instance;
