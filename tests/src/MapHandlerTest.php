@@ -32,6 +32,18 @@ class MapHandlerTest extends MimeMapTestBase
         $this->assertInstanceOf(DefaultMap::class, MapHandler::map());
     }
 
+    public function testMapClassMustDeclareItsOwnInstanceProperty(): void
+    {
+        $custom = new class extends DefaultMap {
+        };
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage(
+            sprintf('Map class %s must declare protected static $instance.', $custom::class)
+        );
+        MapHandler::map($custom::class);
+    }
+
     public function testMap(): void
     {
         $this->assertStringContainsString('DefaultMap.php', $this->map->getFileName());
