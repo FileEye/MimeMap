@@ -51,7 +51,7 @@ class TypeParser
             }
             $tmp = explode('=', $sub['string'], 2);
             $p_name = trim($tmp[0]);
-            $p_val = str_replace('\\"', '"', trim($tmp[1] ?? ''));
+            $p_val = trim($tmp[1] ?? '');
             $type->addParameter($p_name, $p_val, $sub['comment']);
         }
     }
