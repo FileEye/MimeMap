@@ -106,9 +106,9 @@ abstract class BaseMap implements MapInterface
         if (is_null($match)) {
             return $list;
         } else {
-            $re = strtr($match, ['/' => '\\/', '*' => '.*']);
+            $re = str_replace('\*', '.*', preg_quote($match, '/'));
             return array_values(array_filter($list, function (int|string $v) use ($re): bool {
-                return preg_match("/$re/", (string) $v) === 1;
+                return preg_match("/^{$re}$/Ds", (string) $v) === 1;
             }));
         }
     }

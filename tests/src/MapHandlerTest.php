@@ -192,6 +192,22 @@ class MapHandlerTest extends MimeMapTestBase
         $this->assertFalse($this->map->hasType('foo/bar'));
     }
 
+    public function testListWithWildcard(): void
+    {
+        $this->map->addTypeExtensionMapping('bingo/a+bongo', 'b.ng1');
+        $this->map->addTypeExtensionMapping('bingo/b+bongo', 'bang1');
+        $this->map->addTypeExtensionMapping('bingo/bongos', 'b.ng12');
+        $this->map->addTypeExtensionMapping('xbingo/a+bongo', 'xb.ng1');
+        $this->map->addTypeAlias('bingo/bongos', 'bingo/x-a+bongos');
+        $this->map->addTypeAlias('bingo/bongos', 'bingo/x-a+bongo');
+
+        $this->assertSame(['bingo/a+bongo', 'bingo/b+bongo'], $this->map->listTypes('bingo/*+bongo'));
+        $this->assertSame(['bingo/a+bongo', 'bingo/b+bongo', 'bingo/bongos'], $this->map->listTypes('bingo/*'));
+        $this->assertSame(['bingo/x-a+bongo'], $this->map->listAliases('bingo/*+bongo'));
+        $this->assertSame(['b.ng1'], $this->map->listExtensions('b.*1'));
+        $this->assertSame(['b.ng1', 'bang1'], (new Type('bingo/*+bongo'))->getExtensions());
+    }
+
     public function testHasAlias(): void
     {
         $this->assertTrue($this->map->hasAlias('application/acrobat'));
