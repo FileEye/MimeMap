@@ -161,7 +161,7 @@ abstract class BaseMap implements MapInterface
      * @return int|false
      *   The key of the value, or false if the value is not present.
      */
-    private function searchValue(bool|float|int|string $value, array $values): int|false
+    protected function searchValue(bool|float|int|string $value, array $values): int|false
     {
         return array_search((string) $value, array_map('strval', $values), true);
     }
