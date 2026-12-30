@@ -76,7 +76,7 @@ class TypeParameter
      */
     public function toString(int $format = Type::FULL_TEXT): string
     {
-        $val = $this->name . '="' . str_replace('"', '\\"', $this->value) . '"';
+        $val = $this->name . '="' . addcslashes($this->value, '"\\') . '"';
         if ($format > Type::FULL_TEXT && $this->hasComment()) {
             $val .= ' (' . $this->getComment() . ')';
         }
