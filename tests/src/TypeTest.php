@@ -539,6 +539,16 @@ class TypeTest extends MimeMapTestBase
         $this->assertSame('GPX geographic data, GPX: GPS Exchange Format', (new Type('application/x-gpx'))->getDescription(true));
     }
 
+    public function testGetDescriptionAfterTypeChange(): void
+    {
+        $type = new Type('text/html');
+        $this->assertSame('HTML document', $type->getDescription());
+        $type->setSubType('csv');
+        $this->assertSame('CSV document', $type->getDescription());
+        $type->setMedia('foo');
+        $this->assertFalse($type->hasDescription());
+    }
+
     /**
      * Data provider for testMissingDescription.
      *
